@@ -1,0 +1,625 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Najest&#39;s Blog</title>
+  
+  <subtitle>一个随心随性的博客</subtitle>
+  <link href="https://www.najest.com/atom.xml" rel="self"/>
+  
+  <link href="https://www.najest.com/"/>
+  <updated>2026-12-21T05:52:43.116Z</updated>
+  <id>https://www.najest.com/</id>
+  
+  <author>
+    <name>najest&#39;s Yang</name>
+    
+  </author>
+  
+  <generator uri="https://hexo.io/">Hexo</generator>
+  
+  <entry>
+    <title>防止浏览器开发者工具打开及禁用F12等快捷键分析与探讨</title>
+    <link href="https://www.najest.com/analysis-and-discussion/prevent-browser-devtools-shortcuts.html"/>
+    <id>https://www.najest.com/analysis-and-discussion/prevent-browser-devtools-shortcuts.html</id>
+    <published>2025-08-18T05:00:00.000Z</published>
+    <updated>2026-12-21T05:52:43.116Z</updated>
+    
+    <content type="html"><![CDATA[<h2 id="在网页开发中，有时出于特定的安全或保密需求，可能需要防止用户打开浏览器的开发者工具进行查看或修改页面内容。废话不多说，先上代码！"><a href="#在网页开发中，有时出于特定的安全或保密需求，可能需要防止用户打开浏览器的开发者工具进行查看或修改页面内容。废话不多说，先上代码！" class="headerlink" title="在网页开发中，有时出于特定的安全或保密需求，可能需要防止用户打开浏览器的开发者工具进行查看或修改页面内容。废话不多说，先上代码！"></a>在网页开发中，有时出于特定的安全或保密需求，可能需要防止用户打开浏览器的开发者工具进行查看或修改页面内容。废话不多说，先上代码！</h2><h3 id="一、完整代码"><a href="#一、完整代码" class="headerlink" title="一、完整代码"></a>一、完整代码</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br></pre></td><td class="code"><pre><code class="hljs copy">&lt;!DOCTYPE html&gt;<br>&lt;html&gt;<br><br>&lt;body&gt;<br><br>&lt;/body&gt;<br><br>&lt;script&gt;<br>    // 定义当检测到控制台打开时执行的回调函数<br>    function consoleOpenCallback() &#123;<br>        // 如果控制台被打开，将页面重定向到指定网址<br>        window.location.href = &quot;https://www.baidu.com/s?word=%E5%B8%8C%E9%80%9F%E4%BA%91%E5%AE%98%E7%BD%91&quot;;<br>    &#125;<br>   !function () &#123;<br>        const handler = setInterval(() =&gt; &#123;<br>            const before = new Date();<br>            // 这里的 debugger 语句用于触发时间检测<br>            debugger;<br>            const after = new Date();<br>            const cost = after.getTime() - before.getTime();<br>            // 如果时间差大于 100 毫秒，认为控制台被打开<br>            if (cost &gt; 100) &#123;<br>                consoleOpenCallback();<br>                // 清除定时器<br>                clearInterval(handler);<br>            &#125;<br>        &#125;, 10);<br>    &#125;();<br>&lt;/script&gt;<br>&lt;script disable-devtool-auto src=&#x27;https://cdn.jsdelivr.net/npm/disable-devtool&#x27;&gt;&lt;/script&gt;<br>&lt;script&gt;<br>    var ConsoleManager = &#123;<br>        onOpen: function () &#123;<br>            // 当检测到控制台打开时执行的操作<br>        &#125;,<br>        onClose: function () &#123;<br>            // 当检测到控制台关闭时执行的操作<br>        &#125;,<br>        init: function () &#123;<br>            var self = this;<br>            var x = document.createElement(&#x27;div&#x27;);<br>            var isOpening = false;<br>            var isOpened = false;<br>            // 使用 Object.defineProperty 定义元素属性的 getter<br>            Object.defineProperty(x, &#x27;id&#x27;, &#123;<br>                get: function () &#123;<br>                    if (!isOpening) &#123;<br>                        // 当首次检测到可能打开控制台时执行<br>                        self.onOpen();<br>                        isOpening = true;<br>                    &#125;<br>                    isOpened = true;<br>                &#125;<br>            &#125;);<br>            setInterval(function () &#123;<br>                isOpened = false;<br>                console.info(x);<br>                console.clear();<br>                if (!isOpened &amp;&amp; isOpening) &#123;<br>                    // 当确认控制台已关闭时执行<br>                    self.onClose();<br>                    isOpening = false;<br>                &#125;<br>            &#125;, 10);<br>        &#125;<br>    &#125;;<br>    ConsoleManager.init();<br>    // 当检测到控制台打开时，重定向页面<br>    ConsoleManager.onOpen = function () &#123;<br>        window.location.href = &quot;https://www.baidu.com/s?word=%E5%B8%8C%E9%80%9F%E4%BA%91%E5%AE%98%E7%BD%91&quot;;<br>    &#125;;<br><br>    DisableDevtool(&#123;<br>        ondevtoolopen: (type) =&gt; &#123;<br>            const info = &#x27;devtool opened!; type =&#x27; + type;<br>        &#125;<br>    &#125;);<br><br>    document.addEventListener(&#x27;keydown&#x27;, function (event) &#123;<br>        // 如果按下的键是与打开开发者工具相关的快捷键组合，阻止默认行为并返回 false<br>        if (event.keyCode === 123 || (event.ctrlKey &amp;&amp; event.shiftKey &amp;&amp; event.keyCode === 73) || (event.ctrlKey &amp;&amp; event.shiftKey &amp;&amp; event.keyCode === 74) || (event.ctrlKey &amp;&amp; event.shiftKey &amp;&amp; event.keyCode === 75) || (event.ctrlKey &amp;&amp; event.shiftKey &amp;&amp; event.keyCode === 67) || (event.metaKey &amp;&amp; event.altKey &amp;&amp; event.keyCode === 73) || (event.metaKey &amp;&amp; event.altKey &amp;&amp; event.keyCode === 67) || (event.metaKey &amp;&amp; event.altKey &amp;&amp; event.keyCode === 74) || (event.metaKey &amp;&amp; event.altKey &amp;&amp; event.keyCode === 75)) &#123;<br>            event.preventDefault();<br>            return false;<br>        &#125;<br>    &#125;, false);<br><br>    document.addEventListener(&#x27;contextmenu&#x27;, function (event) &#123;<br>        // 禁用鼠标右键菜单<br>        event.preventDefault();<br>    &#125;);<br>&lt;/script&gt;<br><br>&lt;/html&gt;<br></code></pre></td></tr></table></figure><h3 id="二、知识延伸与扩展"><a href="#二、知识延伸与扩展" class="headerlink" title="二、知识延伸与扩展:"></a>二、知识延伸与扩展:</h3><h4 id="防止开发者工具打开的可行性与局限性："><a href="#防止开发者工具打开的可行性与局限性：" class="headerlink" title="防止开发者工具打开的可行性与局限性："></a>防止开发者工具打开的可行性与局限性：</h4><ul><li>虽然上述代码尝试了多种方法来防止开发者工具打开，但实际上，这种做法并不是绝对可靠的。有经验的用户可能会通过各种方式绕过这些限制。例如，一些浏览器插件可能会干扰这种检测机制，或者用户可以在浏览器的设置中禁用 JavaScript，从而使这些限制失效。</li><li>此外，从用户体验的角度来看，过度限制用户打开开发者工具可能会引起用户的不满。开发者工具在调试网页、分析性能等方面非常有用，对于一些技术用户来说，它是不可或缺的工具。</li></ul><h4 id="安全与隐私的权衡："><a href="#安全与隐私的权衡：" class="headerlink" title="安全与隐私的权衡："></a>安全与隐私的权衡：</h4><ul><li>在某些情况下，防止开发者工具打开可能是出于安全或隐私的考虑。例如，一些网站可能包含敏感信息，不希望用户通过开发者工具查看或修改页面内容。然而，这种做法也可能会引起用户对网站安全性和可信度的质疑。</li><li>为了在安全和隐私与用户体验之间取得平衡，可以考虑采用其他更友好的方式来保护敏感信息。例如，可以使用加密技术来保护数据传输，或者在服务器端进行严格的访问控制。</li></ul><h4 id="浏览器的安全机制与开发者工具的作用："><a href="#浏览器的安全机制与开发者工具的作用：" class="headerlink" title="浏览器的安全机制与开发者工具的作用："></a>浏览器的安全机制与开发者工具的作用：</h4><ul><li>浏览器本身具有一系列的安全机制，以保护用户的安全和隐私。开发者工具虽然可以被用户用来查看和修改页面内容，但它也有很多合法的用途，如调试网页、分析性能问题等。</li><li>浏览器厂商通常会对开发者工具的使用进行一定的限制，以防止恶意用户利用它进行攻击。同时，浏览器也会不断更新和改进其安全机制，以应对新的安全威胁。</li></ul><h4 id="未来的发展趋势："><a href="#未来的发展趋势：" class="headerlink" title="未来的发展趋势："></a>未来的发展趋势：</h4><ul><li>随着技术的不断发展，防止开发者工具打开的方法可能会变得越来越困难。同时，用户对隐私和安全的要求也会越来越高。因此，未来可能需要更加创新和有效的方法来保护网页的安全和隐私，同时又不影响用户体验。</li><li>例如，可以使用人工智能和机器学习技术来检测和防止恶意用户的行为，或者开发更加安全的浏览器插件和扩展，以增强网页的安全性。</li></ul><h3 id="总之，虽然上述代码提供了一种尝试防止浏览器开发者工具打开及禁用快捷键的方法，但在实际应用中需要谨慎考虑其必要性和可能带来的影响。同时，我们也需要不断探索更加安全和有效的方法来保护网页的安全和隐私，同时又不影响用户体验。"><a href="#总之，虽然上述代码提供了一种尝试防止浏览器开发者工具打开及禁用快捷键的方法，但在实际应用中需要谨慎考虑其必要性和可能带来的影响。同时，我们也需要不断探索更加安全和有效的方法来保护网页的安全和隐私，同时又不影响用户体验。" class="headerlink" title="总之，虽然上述代码提供了一种尝试防止浏览器开发者工具打开及禁用快捷键的方法，但在实际应用中需要谨慎考虑其必要性和可能带来的影响。同时，我们也需要不断探索更加安全和有效的方法来保护网页的安全和隐私，同时又不影响用户体验。"></a>总之，虽然上述代码提供了一种尝试防止浏览器开发者工具打开及禁用快捷键的方法，但在实际应用中需要谨慎考虑其必要性和可能带来的影响。同时，我们也需要不断探索更加安全和有效的方法来保护网页的安全和隐私，同时又不影响用户体验。</h3>]]></content>
+    
+    
+      
+      
+    <summary type="html">&lt;h2 id=&quot;在网页开发中，有时出于特定的安全或保密需求，可能需要防止用户打开浏览器的开发者工具进行查看或修改页面内容。废话不多说，先上代码！&quot;&gt;&lt;a href=&quot;#在网页开发中，有时出于特定的安全或保密需求，可能需要防止用户打开浏览器的开发者工具进行查看或修改页面内容。废话不</summary>
+      
+    
+    
+    
+    <category term="browser" scheme="https://www.najest.com/categories/browser/"/>
+    
+    <category term="javascript" scheme="https://www.najest.com/categories/javascript/"/>
+    
+    <category term="debug" scheme="https://www.najest.com/categories/debug/"/>
+    
+    <category term="analysis-and-discussion" scheme="https://www.najest.com/categories/analysis-and-discussion/"/>
+    
+    
+    <category term="browser" scheme="https://www.najest.com/tags/browser/"/>
+    
+    <category term="f12" scheme="https://www.najest.com/tags/f12/"/>
+    
+    <category term="debug" scheme="https://www.najest.com/tags/debug/"/>
+    
+    <category term="analysis-and-discussion" scheme="https://www.najest.com/tags/analysis-and-discussion/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>Black Myth: Wukong wallpaper</title>
+    <link href="https://www.najest.com/wallpaper/black-myth-wukong-wallpaper.html"/>
+    <id>https://www.najest.com/wallpaper/black-myth-wukong-wallpaper.html</id>
+    <published>2024-08-27T07:08:06.000Z</published>
+    <updated>2026-12-21T05:52:43.108Z</updated>
+    
+    <content type="html"><![CDATA[<h1 id="Black-Myth-Wukong-wallpaper"><a href="#Black-Myth-Wukong-wallpaper" class="headerlink" title="Black Myth: Wukong wallpaper"></a>Black Myth: Wukong wallpaper</h1><p><img src="https://s3.bmp.ovh/imgs/2024/08/21/cceb5e106fe4d0e9.jpeg"></p><p><img src="https://s3.bmp.ovh/imgs/2024/08/21/c0e8b879d3c42046.png"></p><h1 id="Download-link"><a href="#Download-link" class="headerlink" title="Download link"></a>Download link</h1><h2 id="Xunlei"><a href="#Xunlei" class="headerlink" title="Xunlei"></a>Xunlei</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs copy">https://pan.xunlei.com/s/VO4orPk0WspNaklSoOsoARX_A1?pwd=eisb#<br></code></pre></td></tr></table></figure><h2 id="Baidu"><a href="#Baidu" class="headerlink" title="Baidu"></a>Baidu</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs copy">https://pan.baidu.com/share/init?surl=11XE1KpUUdNw6YOeLZGMpQ&amp;pwd=idtb#idtb<br></code></pre></td></tr></table></figure><h2 id="123Pan"><a href="#123Pan" class="headerlink" title="123Pan"></a>123Pan</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs copy">https://www.123pan.com/s/HImNjv-X620H.html<br></code></pre></td></tr></table></figure>]]></content>
+    
+    
+      
+      
+    <summary type="html">&lt;h1 id=&quot;Black-Myth-Wukong-wallpaper&quot;&gt;&lt;a href=&quot;#Black-Myth-Wukong-wallpaper&quot; class=&quot;headerlink&quot; title=&quot;Black Myth: Wukong wallpaper&quot;&gt;&lt;/a&gt;Blac</summary>
+      
+    
+    
+    
+    <category term="black-myth-wukong" scheme="https://www.najest.com/categories/black-myth-wukong/"/>
+    
+    <category term="black-myth" scheme="https://www.najest.com/categories/black-myth/"/>
+    
+    <category term="wukong" scheme="https://www.najest.com/categories/wukong/"/>
+    
+    <category term="wallpaper" scheme="https://www.najest.com/categories/wallpaper/"/>
+    
+    
+    <category term="black-myth-wukong" scheme="https://www.najest.com/tags/black-myth-wukong/"/>
+    
+    <category term="wallpaper" scheme="https://www.najest.com/tags/wallpaper/"/>
+    
+    <category term="sharing" scheme="https://www.najest.com/tags/sharing/"/>
+    
+    <category term="black-myth" scheme="https://www.najest.com/tags/black-myth/"/>
+    
+    <category term="wukong" scheme="https://www.najest.com/tags/wukong/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>Test</title>
+    <link href="https://www.najest.com/example/test.html"/>
+    <id>https://www.najest.com/example/test.html</id>
+    <published>2024-08-10T02:00:00.000Z</published>
+    <updated>2026-12-21T05:52:43.112Z</updated>
+    
+    <content type="html"><![CDATA[<h1 id="一级标题"><a href="#一级标题" class="headerlink" title="一级标题"></a>一级标题</h1><h2 id="二级标题"><a href="#二级标题" class="headerlink" title="二级标题"></a>二级标题</h2><h3 id="三级标题"><a href="#三级标题" class="headerlink" title="三级标题"></a>三级标题</h3><h4 id="四级标题"><a href="#四级标题" class="headerlink" title="四级标题"></a>四级标题</h4><h5 id="五级标题"><a href="#五级标题" class="headerlink" title="五级标题"></a>五级标题</h5><h6 id="六级标题"><a href="#六级标题" class="headerlink" title="六级标题"></a>六级标题</h6><h1 id="代码测试："><a href="#代码测试：" class="headerlink" title="代码测试："></a>代码测试：</h1><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs copy">print(&quot;Hello&quot;)<br></code></pre></td></tr></table></figure><h1 id="图片测试："><a href="#图片测试：" class="headerlink" title="图片测试："></a>图片测试：</h1><p><img src="https://pic.imgdb.cn/item/668dde3dd9c307b7e9064ab0.png"></p><h1 id="引用测试："><a href="#引用测试：" class="headerlink" title="引用测试："></a>引用测试：</h1><blockquote><p>这是一条引用</p></blockquote><h1 id="无序列表测试："><a href="#无序列表测试：" class="headerlink" title="无序列表测试："></a>无序列表测试：</h1><ul><li>哈哈</li><li>嘿嘿</li><li>吼吼</li></ul>]]></content>
+    
+    
+      
+      
+    <summary type="html">&lt;h1 id=&quot;一级标题&quot;&gt;&lt;a href=&quot;#一级标题&quot; class=&quot;headerlink&quot; title=&quot;一级标题&quot;&gt;&lt;/a&gt;一级标题&lt;/h1&gt;&lt;h2 id=&quot;二级标题&quot;&gt;&lt;a href=&quot;#二级标题&quot; class=&quot;headerlink&quot; title=&quot;二级标题&quot;&gt;&lt;/a</summary>
+      
+    
+    
+    
+    <category term="original" scheme="https://www.najest.com/categories/original/"/>
+    
+    <category term="article" scheme="https://www.najest.com/categories/article/"/>
+    
+    <category term="example" scheme="https://www.najest.com/categories/example/"/>
+    
+    
+    <category term="hexo" scheme="https://www.najest.com/tags/hexo/"/>
+    
+    <category term="fluid" scheme="https://www.najest.com/tags/fluid/"/>
+    
+    <category term="test" scheme="https://www.najest.com/tags/test/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>小说《红玫瑰与白玫瑰》全文电子版下载阅读</title>
+    <link href="https://www.najest.com/mind-literature/red-and-white-rose-novel.html"/>
+    <id>https://www.najest.com/mind-literature/red-and-white-rose-novel.html</id>
+    <published>2022-04-25T04:03:00.000Z</published>
+    <updated>2026-12-21T05:41:32.210Z</updated>
+    
+    <content type="html"><![CDATA[<p>今天推荐的书是张爱玲的《红玫瑰与白玫瑰》。男人都希望自己拥有两种玫瑰，一种是红玫瑰，另一种是白玫瑰。张爱玲关于男人心中红玫瑰和白玫瑰的比喻虽然有些老调，却如一柄锋利的手术刀，轻轻地划拉一下，便把脓口挑破了给你看。张爱玲说：“也许每一个男子全都有过这样的两个女人，至少两个。娶了红玫瑰，久而久之，红的变了墙上的一抹蚊子血，白的还是‘床前明月光’；娶了白玫瑰，白的便是衣服上沾的一粒饭黏子，红的却是心口上一颗朱砂痣。”</p><p>在佛教中，有一则故事，说的是一只修炼了几千年的蜘蛛固执己见，总认为世上最珍贵的是“得不到”和“已失去”的。后来佛将它点化为人，经过了人间一段奇遇，幡然醒悟：最珍贵的是“现在拥有”的。但很少有人能做到珍惜现在做拥有的。都是吃着锅里的，想着碗里的。男人其实对女人很专一的，永远都是喜欢18岁的，哪怕自己80岁了，还是喜欢18的。</p><p>男人听了，面上虽然不动声色，却是暗底击节，好一个聪慧女子，短短三句两言，便扎穿了自己心窝里那点略微见不得光的隐晦念想。女人听毕之后，怅然若失的同时，也是会在心底默默盘算的，到底自己是要做男人的蚊子血还是朱砂痣？</p><p>白玫瑰纯洁，红玫瑰热情。白玫瑰没有红玫瑰吸引，没有红玫瑰诱惑，没有红玫瑰刺激。红玫瑰没有白玫瑰安稳，没有白玫瑰忠诚，没有白玫瑰体面。白玫瑰是家，是责任，是别人的赞口。红玫瑰是艳遇，是没有负担的快活，是挑起征服欲的撩拨。然而，男人具有人最根本的特性：贪婪与冒险，而且毫不遮掩这种在道德上并不为人所鼓励的危险念头。拥有两者便是最好，达到此等局面的难度让他们跃跃欲试，渴望挑战，证明些什么，不知是向谁证明，也许是自己的虚荣心，那种属于男人的虚荣。</p><p>久了，就会厌倦，那些热情和钟情都会被时间勾引走。如若只留得红玫瑰在身旁，望着这朵红色干花，发皱的，燥热的，便会思念那不曾得着的“床前明月光”。如果与白玫瑰厮守消磨油盐人生，苦心经营着从白手奋斗得来的正途事业，美满家庭，对白色的妻身上由于没有爱，已找不到些许原本由于青春带来的清纯，衣服上沾的一粒饭粒，干了，坚硬，挖去，只剩下些呆板和乏味，自怨自艾地抚摸着自己心口的朱砂痣，怜惜自己。你或许可以同时占有两者，但你无法拥有两者。节与烈，本是节烈一词，却是矛盾双方，他站在中间，犹豫着该转向那一面，奢望着张开双臂把双方都拢入怀中带回家却又不能，于是成为一种难堪的相对，他要赶快作出决定，不然将一无所有。你会怎么选择呢？你的命运又会如何呢？红玫瑰的命运会怎样？白玫瑰的命运又会怎样？</p><p>读着张爱玲的《红玫瑰与白玫瑰》，体会着的不是作品中的人物命运，而是自己漫漫荡荡的人生。无论怎样，生活还要继续，爱情也会继续。</p><blockquote><p>链接：<a href="https://pan.baidu.com/share/init?surl=7GEKb2AVngMq6bojnhPgGQ">https://pan.baidu.com/share/init?surl=7GEKb2AVngMq6bojnhPgGQ</a>   密码：bqq3</p></blockquote>]]></content>
+    
+    
+      
+      
+    <summary type="html">&lt;p&gt;今天推荐的书是张爱玲的《红玫瑰与白玫瑰》。男人都希望自己拥有两种玫瑰，一种是红玫瑰，另一种是白玫瑰。张爱玲关于男人心中红玫瑰和白玫瑰的比喻虽然有些老调，却如一柄锋利的手术刀，轻轻地划拉一下，便把脓口挑破了给你看。张爱玲说：“也许每一个男子全都有过这样的两个女人，至少两个。娶</summary>
+      
+    
+    
+    
+    <category term="sharing" scheme="https://www.najest.com/categories/sharing/"/>
+    
+    <category term="mind-literature" scheme="https://www.najest.com/categories/mind-literature/"/>
+    
+    
+    <category term="eileen-chang" scheme="https://www.najest.com/tags/eileen-chang/"/>
+    
+    <category term="red-rose" scheme="https://www.najest.com/tags/red-rose/"/>
+    
+    <category term="white-rose" scheme="https://www.najest.com/tags/white-rose/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>始于初见，止于终老</title>
+    <link href="https://www.najest.com/mind-literature/love-from-first-sight.html"/>
+    <id>https://www.najest.com/mind-literature/love-from-first-sight.html</id>
+    <published>2022-04-22T06:42:40.000Z</published>
+    <updated>2026-12-21T05:41:32.207Z</updated>
+    
+    <content type="html"><![CDATA[<p>1.“遇见你的时候所有星星都落在我头上”</p><p>2.你嘴角微微上扬，胜过世间所有的风景到场</p><p>3.“我不要互不打扰，也不要山水不相逢，我只要你。” ​​​​</p><p><img src="https://pic.imgdb.cn/item/62624de5239250f7c552b5d0.jpg"></p><p>4.“往后余生 风雪是你 平淡是你 清贫是你 荣华是你 心底温柔是你 目光所至 也是你.”</p><p>5.若生命如过场电影，让我再一次甜梦里惊醒。</p><p>6.你是我饮过最浓的酒 是我大口大口吞下 从喉头滑过的温柔 却止步于唇畔的醉.</p><p>7.特别怀念的东西不多，童年的纸飞机和十七岁的你.</p><p>8.“这世上美好的东西太多了，美食美景音乐占一半，剩下的一半是你。” ​​​​</p><p>9.你是天光乍现时眉眼青隽的少年 而我在恍惚中路过你的春夏秋冬.</p><p>10.枕头里藏满了发了霉的梦，梦里住满了无法拥有的人。</p><p>11.当云烟成雨，谁也不是谁的伴侣，故事终于走到结局，就这样揭开了谜底。</p><p>​12.各自坚守，各自自由，彼此深爱，各自孤独，等世间所有的相遇，也等所有与你的久别重逢。</p><p>13.人也许会变，但有两件事是你无法改变的。他们的名字，还有你与之共享的回忆。</p><p>14.其实我有好多话想要对你说，但是这些话像麦芽糖一样黏住了我的嘴，如果你愿意过来尝一下你就会知道，是甜的。</p><p>​15.你有新的旅途，而我却留在当初。</p><p>16..你是深山的游客，边走边爱四海为家，生性多情；我是集市里的养猫者，不看路人，不换爱人。</p><p>17.我很想见你，但我清楚的知道，唯有你想见我的时候。我们的见面才有意义。​</p><p>18.每个人的生命中都应该曾有一次为了某个人而忘了自己，不求有结果，不求同行，不求曾经拥有，甚至不求他知道，只求在最美的年华里，遇见他。​</p><p>19.我们应该有梦 有酒 有写不完的诗歌 做不完的梦.</p><p>20.总有一杯酒，未饮人先醉。汇集流年的点滴，无论冷暖，静静收藏；悠然岁月的丝缕，无论好坏，默默珍惜。 ​</p><p>21.这座城市的风总是很大孤独的人总是晚回家.</p><p>22.不如我们就这样 倒一壶酒 把余生惨惨淡淡 温温吞吞喝下去 辛酸啊 怀念啊 欢呼和青春都一干而尽 就这样将将就就也算一辈子.</p>]]></content>
+    
+    
+      
+      
+    <summary type="html">&lt;p&gt;1.“遇见你的时候所有星星都落在我头上”&lt;/p&gt;
+&lt;p&gt;2.你嘴角微微上扬，胜过世间所有的风景到场&lt;/p&gt;
+&lt;p&gt;3.“我不要互不打扰，也不要山水不相逢，我只要你。” ​​​​&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://pic.imgdb.cn/item/62624</summary>
+      
+    
+    
+    
+    <category term="mind-literature" scheme="https://www.najest.com/categories/mind-literature/"/>
+    
+    
+    <category term="emotional-quotes" scheme="https://www.najest.com/tags/emotional-quotes/"/>
+    
+    <category term="love-quotes" scheme="https://www.najest.com/tags/love-quotes/"/>
+    
+    <category term="classic-quotes" scheme="https://www.najest.com/tags/classic-quotes/"/>
+    
+    <category term="love" scheme="https://www.najest.com/tags/love/"/>
+    
+    <category term="emotion" scheme="https://www.najest.com/tags/emotion/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>不解释的人生，才是真正强大的人生</title>
+    <link href="https://www.najest.com/mind-literature/life-without-explanation.html"/>
+    <id>https://www.najest.com/mind-literature/life-without-explanation.html</id>
+    <published>2022-04-22T06:38:00.000Z</published>
+    <updated>2026-12-21T05:41:32.205Z</updated>
+    
+    <content type="html"><![CDATA[<pre><code class="hljs">不解释的人生，才是真正强大的人生。不必讨好所有人，正如不必铭记所有“昨天”；时光如雨，我们都是在雨中行走的人，找到属于自己的伞，建造小天地，朝前走，一直走到风停雨住，美好晴天。</code></pre><p><img src="https://pic.imgdb.cn/item/62624cac239250f7c54fe367.jpg"><br>1、人生最痛苦的不是要什么得不到，而是根本不知道自己要什么。</p><p>2、生命中最难的阶段不是没有人懂你，而是你不懂你自己。</p><p>3、人一生的成就有些靠天分，有些靠运气，有些靠努力，而人所能掌握的仅仅只是自己的那一分深情与用心。但是，这一分深情与用心才是作为人生最重要的价值。至于成就，我们只能尽心而知命，毋须过分在意。</p><p>4、每个人都有他的路，每条路都是正确的。人的不幸在于他们不想走自己那条路，总想走别人的路。</p><p>5、如果说人生是一首优美的乐曲，那么痛苦则是其中一个不可缺少的音符；如果说人生是一望无际的大海，那么挫折则是一个骤然翻起的浪花。如果说人生是湛蓝的天空，那么失意则是一朵漂浮的白云。</p><p>6、生活不总是这么糟糕，其实一切都取决于你自己。有些人，一旦遇见，便一眼万年；有些心动，一旦开始，便覆水难收。人生像洋葱：你只能一层一层地把它剥开，有时你还得流泪。随着年龄的增长，我们并不是失去了一些朋友，而是我们懂得了谁才是真正的朋友。</p><p>7、不是所有的故事都能成为你的眼睛里的色彩，因为岁月会淡化你的颜色。当你的人生路走得不平顺的时候，不要忘记了，你只是走过这条路而已，走过以后一切只能任时光处置。</p><p>8、到二十几岁，你会发现好多未曾想过的问题突然之间就要面对了，婚姻、工作等等。汹涌而来的现实让我们变得格外焦虑，而焦虑的后果便是如同无头苍蝇般每天都不停歇但依旧一点头绪都没有。其实面对焦虑最好的方式是慢下来、静下来，要相信所有人都会经历这个阶段，以体验的心态度过它就好了。</p><p>9、每个人每个年龄段都有自己的孤独，有些人的不合群是表面的孤独，有些人合群了却是内心更孤独。</p><p>10、只有启程才会到达理想和目的地，只有播种才会有收获。只有追求，才会品味堂堂正正的做人，只有保留一份单纯，才会多些人生的快乐！</p><p>11、人生很匆忙，请停在风景里，为自己唱首歌。</p><p>12、不管，你有多么真诚，遇到怀疑你的人，你就是谎言。不管，你有多么单纯，遇到复杂的人，你就是有心计。不管，你有多么的天真，遇到现实的人，你就是笑话。不管，你多么专业，遇到不懂的人，你就是空白。所以，不要太在乎别人对你的评价，你需要的只是，做最好的自己。</p><p>13、人，要沉得下心，我们不是热闹得太少，而是沉默得太少，静默一会，问问自己，我在干什么？我要往哪里去？</p><p>14、上善若水：做人如水，你高，我便退去，决不淹没你的优长；你低，我便涌来，决不暴露你的缺陷；你动，我便随行，决不撇下你的孤单；你静，我便长守，决不打扰你的安宁；你热，我便沸腾，决不妨碍你的热情；你冷，我便凝固，决不漠视你的寒冷。上善若水，从善如流，如水人生，随缘从众。</p><p>15、如果别人朝你扔石头，就不要扔回去了，留着作你建高楼的基石。你讨厌我，我不介意，我活着不是为了取悦你。</p><p>16、人生就像舞台，不到谢幕，永远不会知道自己有多精彩。</p><p>17、不是每一种鸟都叫鹰，认清自己你才能活下去。</p><p>18、人生一辈子，写自己让别人读，你不让都不行；读别人对照自己，用放大镜看别人的真、善、美，吸取营养，完善自我；用老花镜看别人的假、恶、丑，模糊掉、虚化掉。写自己要认认真真。因为在人生的写作里是没有“修改”和“删除”；读别人，不妨由表及里、去伪存真！</p><p>19、人生在世，有两种事应该尽量少干，一是用自己的嘴干扰别人的人生，二是靠别人的脑子思考自己的人生。</p><p>20、人生的弓，拉得太满人会疲惫，拉得不满人会掉队。把人生当旅程的人，遇到的永远是风景，淡而远；而把人生当战场的人，遇到的永远是争斗，激而烈。人生就是这样，选择什么你就会遇到什么，没有对错之分，只有承受与否。学会放下令自己不悦的事，学会放手令自己卑微的人。只要还有明天，今天永远都是起点。</p>]]></content>
+    
+    
+      
+      
+    <summary type="html">&lt;pre&gt;&lt;code class=&quot;hljs&quot;&gt;不解释的人生，才是真正强大的人生。不必讨好所有人，正如不必铭记所有“昨天”；
+时光如雨，我们都是在雨中行走的人，找到属于自己的伞，建造小天地，朝前走，一直走到风停雨住，美好晴天。
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;&lt;img src=</summary>
+      
+    
+    
+    
+    <category term="mind-literature" scheme="https://www.najest.com/categories/mind-literature/"/>
+    
+    
+    <category term="emotional-quotes" scheme="https://www.najest.com/tags/emotional-quotes/"/>
+    
+    <category term="classic-quotes" scheme="https://www.najest.com/tags/classic-quotes/"/>
+    
+    <category term="life-quotes" scheme="https://www.najest.com/tags/life-quotes/"/>
+    
+    <category term="mood-quotes" scheme="https://www.najest.com/tags/mood-quotes/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>余生很短，别爱太满</title>
+    <link href="https://www.najest.com/mind-literature/dont-love-too-much.html"/>
+    <id>https://www.najest.com/mind-literature/dont-love-too-much.html</id>
+    <published>2022-04-22T06:31:38.000Z</published>
+    <updated>2026-12-21T05:41:32.202Z</updated>
+    
+    <content type="html"><![CDATA[<p>很多时候，爱情如攥在手里的流沙，攥得越紧就流失的越快；很多时候，感情不是遇不到，而是遇到后不懂该如何去爱。</p><p>遇到爱情的人，每个人都想倾尽所有的付出，可对一个人越是无条件的好，最后受到的伤害就越大，他在你的世界里重过泰山，你在他的世界却轻如鸿毛。</p><p>不对等的爱，不会给你带来幸福，只会让你心力交瘁。</p><p>有人曾说：“爱不能比较，多了是债，少了是怨。爱人七分足矣，剩下三分爱自己。”所以爱一个人不要付出全部，留一点给自己，一个人只有懂得爱自己，才是终身浪漫的开始。</p><p><img src="https://pic.imgdb.cn/item/62624b46239250f7c54cb09a.jpg"></p><p>适度的爱是一种幸福，过度的爱只会带来痛苦。</p><p>爱情从来不是一个人的战场，而是彼此的势均力敌，想要让爱情长久下去，一定要懂得考虑对方的心情，不要一味地由着自己的性子来。否则，这注定是一场灾难。</p><p>有人说相爱容易，相处难，一份感情不能走到最后，最大的原因就是不懂相处，而不懂相处恰恰是因为爱得太满。他们总是以为只要爱了，就要付出全部，殊不知这是最大的错误。</p><p>爱不是占有，也不是被占有，只是在爱中满足。只有相处和谐，才能拥抱幸福；彼此都付出同等的爱，才能相伴一生。</p><p>余生很短，别爱太满，愿你余生，懂得如何去爱。</p>]]></content>
+    
+    
+      
+      
+    <summary type="html">&lt;p&gt;很多时候，爱情如攥在手里的流沙，攥得越紧就流失的越快；很多时候，感情不是遇不到，而是遇到后不懂该如何去爱。&lt;/p&gt;
+&lt;p&gt;遇到爱情的人，每个人都想倾尽所有的付出，可对一个人越是无条件的好，最后受到的伤害就越大，他在你的世界里重过泰山，你在他的世界却轻如鸿毛。&lt;/p&gt;
+&lt;p&gt;</summary>
+      
+    
+    
+    
+    <category term="mind-literature" scheme="https://www.najest.com/categories/mind-literature/"/>
+    
+    
+    <category term="rest-of-life" scheme="https://www.najest.com/tags/rest-of-life/"/>
+    
+    <category term="love-less" scheme="https://www.najest.com/tags/love-less/"/>
+    
+    <category term="life-is-short" scheme="https://www.najest.com/tags/life-is-short/"/>
+    
+    <category term="love" scheme="https://www.najest.com/tags/love/"/>
+    
+    <category term="moderation" scheme="https://www.najest.com/tags/moderation/"/>
+    
+    <category term="pain" scheme="https://www.najest.com/tags/pain/"/>
+    
+    <category term="romance" scheme="https://www.najest.com/tags/romance/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>别扯了，这世界上根本没有稳定的工作</title>
+    <link href="https://www.najest.com/mind-literature/no-stable-job-exists.html"/>
+    <id>https://www.najest.com/mind-literature/no-stable-job-exists.html</id>
+    <published>2022-04-22T06:28:28.000Z</published>
+    <updated>2026-12-21T05:41:32.199Z</updated>
+    
+    <content type="html"><![CDATA[<h2 id="一个人成功地失业需要多久？"><a href="#一个人成功地失业需要多久？" class="headerlink" title="一个人成功地失业需要多久？"></a>一个人成功地失业需要多久？</h2><p>庞光的答案是：五年。</p><p>庞光是我的朋友，五年前，大学毕业后，他回到老家最大的国企工作。</p><p>每天朝九晚五，工资和福利固定，偶尔还有些灰色的收入，漂亮的妻子，可爱的孩子，一切按部就班，日子简直甜蜜得要爆炸。</p><p>忙碌中偷点小懒，闲暇时就打打牌，周末组织一个自驾游。庞光以为，这样稳定的生活起码会持续一亿年。</p><p>但没多久，庞光就赶上了企业精简，他出现在裁员的名单中。</p><p>庞光极不情愿地夹着简历迈进人才市场，可没有一技之长，没有过硬人脉，庞光已经是职场的不受欢迎人士。</p><p>他的脾气越来越坏，上个月，大吵后，庞光竟然和妻子离婚了。</p><p>庞光曾经想象稳定就是一切，现在他发现自己一无所有。</p><p>多年前，认识一个编辑。</p><p>那时他在一家市级杂志社工作，收入低微，但业余一直坚持学习英语，不久考取了硕士研究生。</p><p>研究生毕业后，因为出色的口才，他去了一家电视台做出境主播，是一档不红也不冷清的节目，但他干得热火朝天，这期间，他出了两本书。</p><p>之后，他选择去创业，三年下来，买了两套房子，突然有一天，他觉得太累了，决定再去找一份正经工作。</p><p>在500多人的竞争中，他被阿里巴巴录取为高级总监，年薪过百万。</p><p>如今，他一边工作，一边在做自己的教育项目。他的微信签名是：我相信永远不会被淘汰。对这样的牛人，我必须献上自己的膝盖。</p><p>真是这样，稳定的工作，从来都是相对的。只有让自己足够折腾，足够强大，才不会被生活践踏，才能畅通无阻。</p><p>在多数人看来，唯一稳定又正经的工作，大概就是公务员吧。</p><p>然而，公务员就是最好的生活状态吗？</p><p>作家周冲做过一次征集，对象是那些主动离开体制的人，他们最后是发达了，还是落魄成了狗？</p><p>答案令她吃惊，没一个人后悔离开体制。</p><p>有人从国内数一数二的科研机构离职，在国外过上了想要的生活；有人辞了深圳的教师工作，以前月工资6K，现在收入是以前的十倍，目标是先赚一千万；也有从政府部门出来的，从一个战战兢兢的政府雇员，变成了一个人人羡慕的旅游达人。</p><p>有位辞职者的感言是：稳定，其实就是不稳定。</p><p>真正的稳定，不是你在一家单位有饭吃，而是你足够牛逼，不论走到哪里都有饭吃。</p><p>关于稳定，这大概是最精辟的描述了吧。</p><p>承认吧，许多人所说的稳定工作，其实就是稳定地穷着，稳定地累着，稳定地看着他人成功。</p><p>这是对稳定的曲解。</p><p>所谓稳定的工作，至少有着两重含义：一是不用担心失业；二是能够提供足够的生活保障。</p><h2 id="罗振宇曾经提出一个形象化的概念：U盘化生存。"><a href="#罗振宇曾经提出一个形象化的概念：U盘化生存。" class="headerlink" title="罗振宇曾经提出一个形象化的概念：U盘化生存。"></a>罗振宇曾经提出一个形象化的概念：U盘化生存。</h2><p>大致意思是，不要你经常变换工作，但一旦工作情况有变，你就应该像U盘，随时能插到下一台计算机上，随取随插、不用缓冲，就能立即投入新工作状态。</p><p>要稳定，首先你得成为这样一个超级U盘。</p><p>最近网络上有篇文章很火，叫做《你的死工资，正在拖垮你》，文章说：</p><p>那些看起来定时发放的死工资，其实是最大的陷阱，因为工资增长总是有限的，生活成本却会一路攀升，生活保障只会越来越难。</p><p>要稳定，其次你得远离死工资，保证收入的稳定增长。</p><p>醒醒吧。工作稳定，这个词语听起来温情脉脉，但实际上充满了风险。</p><p>那些说自己工作稳定的人，他们想说的其实不是稳定，而是我可以安逸了，可以不用改变了，可以不思进取了。</p><p>可是，这个世界上哪里有什么岁月静好，有的只是负重前行，不断变化。</p><p>什么是稳定？</p><p>就是20岁时，你可以无障碍地跳槽，拥有美好的爱情，收入低点也无所畏惧；<br>就是40岁时，你不用担心突然的失业，意外的家庭变故，晚上能够睡个好觉；<br>就是60岁时，你的身体依旧健康，子女孝顺，银行卡上的余额让你充满安全感；</p><p>而这一切的前提，必然是你一直在努力和勤奋，把风险与动荡提前挡在了门外。</p><p>很喜欢一句英国谚语：路太平坦，只能带你去到平淡的地方。</p><p>如果你觉得工作太过安稳、顺水顺风，你一定要警惕，因为那意味着你正在下坠。</p><p>别扯了，这世界上根本没有天生稳定的工作，我们更需要的，是稳定的谋生能力，是必须一直增长的个人收入。</p>]]></content>
+    
+    
+      
+      
+    <summary type="html">&lt;h2 id=&quot;一个人成功地失业需要多久？&quot;&gt;&lt;a href=&quot;#一个人成功地失业需要多久？&quot; class=&quot;headerlink&quot; title=&quot;一个人成功地失业需要多久？&quot;&gt;&lt;/a&gt;一个人成功地失业需要多久？&lt;/h2&gt;&lt;p&gt;庞光的答案是：五年。&lt;/p&gt;
+&lt;p&gt;庞光是我的朋友，</summary>
+      
+    
+    
+    
+    <category term="gossip" scheme="https://www.najest.com/categories/gossip/"/>
+    
+    <category term="mind-literature" scheme="https://www.najest.com/categories/mind-literature/"/>
+    
+    
+  </entry>
+  
+  <entry>
+    <title>回不去的从前，无法重来的一生</title>
+    <link href="https://www.najest.com/mind-literature/irretrievable-past.html"/>
+    <id>https://www.najest.com/mind-literature/irretrievable-past.html</id>
+    <published>2022-04-22T06:25:35.000Z</published>
+    <updated>2026-12-21T05:41:32.196Z</updated>
+    
+    <content type="html"><![CDATA[<p>从前再美好，我们也回不去了；这一生再荒唐，我们也无法重来了。</p><p>每个人的心里都会有一些遗憾，或许是因为某件事而耿耿于怀，或许是因为某个人而念念不忘，但过去了，就应该放下，想太多只会给自己徒增烦恼。</p><p>对于曾经，每个人的记忆中，都会有一些无法忘记的片段。曾经的年少轻狂，给我们的青春留下了太多美好的回忆，但也有些许无奈，让我们久久难以释怀。</p><p><img src="https://pic.imgdb.cn/item/626249fc239250f7c549e247.jpg"></p><p>现在想来，觉得那时的自己，真的很单纯，也真的很勇敢。或许这就是青春原本的样子，不完美，却很真实。但无论怎样，过去了的，都无法再重来，我们只能往前走，只能向前看。</p><p>人生不是演戏，自然就没有彩排；时光不能倒流，所以永远也回不到从前。</p><p>而我们能做的，不是在回忆里感叹岁月的无情，而是认真地对待现在的每一天，不让将来的自己后悔，不给未来的日子留下遗憾。</p><p>在很多人的心里，对于从前，总会觉得有那么一丝苦涩，总有一些事令自己无法释怀。</p><p>虽然时光能够冲淡我们内心的伤痛， 却无法改变有些事情给我们带来的伤害。</p><p>虽然时间能够让我们慢慢淡忘曾经的不快，但心里的那道疤却永远都在。</p><p>或许有故事的人，都会有一段不堪回首的曾经，只是这世上没有后悔药，再纠缠，只会让自己陷入痛苦中，无法自拔。</p><p>已经离开了的人，又何必再去想念？已经过去了的事，又何必再去纠结？该放手的时候，就不要犹豫；该忘记的时候，就不要回头。</p><p>把过去的回忆尘封起来，把曾经的执念全都抛开，人生没有回头路，所以我们只能义无反顾的向前。</p><p>忘记从前，你才能重新开始；放下曾经，你才能面对未来。</p><p>人生不过短短几十年，最重要的不是已经走过的路，而是你现在脚下的路，只有踏踏实实走好现在的每一步，在未来你才不会后悔。</p>]]></content>
+    
+    
+      
+      
+    <summary type="html">&lt;p&gt;从前再美好，我们也回不去了；这一生再荒唐，我们也无法重来了。&lt;/p&gt;
+&lt;p&gt;每个人的心里都会有一些遗憾，或许是因为某件事而耿耿于怀，或许是因为某个人而念念不忘，但过去了，就应该放下，想太多只会给自己徒增烦恼。&lt;/p&gt;
+&lt;p&gt;对于曾经，每个人的记忆中，都会有一些无法忘记的片段</summary>
+      
+    
+    
+    
+    <category term="mind-literature" scheme="https://www.najest.com/categories/mind-literature/"/>
+    
+    
+    <category term="absurd" scheme="https://www.najest.com/tags/absurd/"/>
+    
+    <category term="start-over" scheme="https://www.najest.com/tags/start-over/"/>
+    
+    <category term="memory" scheme="https://www.najest.com/tags/memory/"/>
+    
+    <category term="youthful-arrogance" scheme="https://www.najest.com/tags/youthful-arrogance/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>多少人的累，因为这两个字</title>
+    <link href="https://www.najest.com/mind-literature/why-life-feels-tiring.html"/>
+    <id>https://www.najest.com/mind-literature/why-life-feels-tiring.html</id>
+    <published>2022-04-22T06:23:00.000Z</published>
+    <updated>2026-12-21T05:41:32.193Z</updated>
+    
+    <content type="html"><![CDATA[<p>作家萧伯纳说，人生有两大痛苦，一是得不到，二是已失去。</p><p>很多时候，我们总希望付出努力都有回报，所有想要的都能得到，可现实却是有得有失，有成有败。</p><p>当我们太在意生活中的一些起起落落，随之而来的得失心就会越来越重。凡事都执着于理想的结局，不愿意接受任何失败，久而久之，压力和烦恼将与日俱增，更有甚者，对于手中所拥有的常视而不见，一心纠结于那些自己得不到的。</p><p>如此，可想而知，活得有多累。总是盯着别人的成功，一味怀疑自己的失败，总是追求许多，一心觉得自己拥有的太少，不断地在嫉妒和抱怨中自我折磨。</p><p>世上每个人都有每个人的境遇，总是活在别人的影子里，又如何能活出自我，一颗心就那么大，装满了怨愤，又如何还有快乐的位置。</p><p><img src="https://pic.imgdb.cn/item/6262498d239250f7c548dd51.jpg"></p><p>俗话说:“有心者有所累，无心者无所谓。”</p><p>生活中，多少人的累，是因为太看重“得失”。</p><p>人活一辈子，有坦途，也有崎岖，有开心，也有失落，如果跨不过眼前的艰难无奈，看不开一时的得失成败，就无法享受生活的轻松愉悦。</p><p>看过一个故事，有位信徒向禅师请教：“您是有名的禅师，可是有什么与众不同的地方？”</p><p>禅师回答：“有！”，信徒问：“是什么？”</p><p>禅师说：“我感觉饿的时候就吃饭，感觉疲倦的时候就睡觉。”信徒听后，不屑道：“这算什么与众不同的地方，每个人不都是这样吗？”</p><p>禅师回答：“当然不一样！”，“他们吃饭的时候总是想着别的事情，睡觉的时候也总是做梦，睡不安稳。而我吃饭就是吃饭，什么也不想；睡觉的时候从来不做梦，所以睡得安稳。这就是我与众不同的地方。”</p><p>禅师又继续说：“世人很难做到一心一用，他们总是在利害得失中穿梭，沉溺于喧嚣繁华，由此产生了种种思量和千般妄想，而渐渐迷失了自己。”</p><p>在禅师看来，一个人妄念越多，越容易被俗世浮华所累，越是不愿意舍弃，反而会失去越多，最后，渐渐的忘记了初衷，变得越来越不快乐。</p><p>回到现实生活，不可否认，有些人确实天生幸运拿了一手好牌，可没有谁的成功是靠运气，在我们看不到的地方，别人也付出了百分之百的努力。</p><p>人生，得与失是平衡的，如果我们总是抱着太多的杂念和攀比，无论感情或生活，总认为自己失去的比得到多，总是无限放大眼前的不如意，生活怎会不累。</p><p>要知道，得失心太重，永远不可能过得自在坦然。走在旅途，有得到就会有失去，重要的是找到属于自己的位置，以平常心对待所有，唯有如此，才能越活越顺遂。</p>]]></content>
+    
+    
+      
+      
+    <summary type="html">&lt;p&gt;作家萧伯纳说，人生有两大痛苦，一是得不到，二是已失去。&lt;/p&gt;
+&lt;p&gt;很多时候，我们总希望付出努力都有回报，所有想要的都能得到，可现实却是有得有失，有成有败。&lt;/p&gt;
+&lt;p&gt;当我们太在意生活中的一些起起落落，随之而来的得失心就会越来越重。凡事都执着于理想的结局，不愿意接受任</summary>
+      
+    
+    
+    
+    <category term="mind-literature" scheme="https://www.najest.com/categories/mind-literature/"/>
+    
+    
+    <category term="indifferent" scheme="https://www.najest.com/tags/indifferent/"/>
+    
+    <category term="caring" scheme="https://www.najest.com/tags/caring/"/>
+    
+    <category term="careless" scheme="https://www.najest.com/tags/careless/"/>
+    
+    <category term="mindful" scheme="https://www.najest.com/tags/mindful/"/>
+    
+    <category term="reward" scheme="https://www.najest.com/tags/reward/"/>
+    
+    <category term="environment" scheme="https://www.najest.com/tags/environment/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>功能丰富的免费Typecho主题Freewind自由之风</title>
+    <link href="https://www.najest.com/theme/typecho-theme-freewind.html"/>
+    <id>https://www.najest.com/theme/typecho-theme-freewind.html</id>
+    <published>2022-04-16T08:39:00.000Z</published>
+    <updated>2026-12-21T05:41:32.189Z</updated>
+    
+    <content type="html"><![CDATA[<p>Freewind主题是一款功能性较强，采用三栏布局、响应式自适应式设计的typecho免费主题，自带高贵黑、墨蓝、优雅白、默认黑四种配色，内置后台主题设置面板，支持站点设置、页面设置、站长设置、轮播图设置、友链设置、全局设置、评论设置以及其它设置等丰富的设置选项，是免费typecho主题中的良心作品。</p><p><img src="https://pic.imgdb.cn/item/625a802d239250f7c5bbedd9.jpg"></p><h2 id="Freewind主题特色功能："><a href="#Freewind主题特色功能：" class="headerlink" title="Freewind主题特色功能："></a>Freewind主题特色功能：</h2><p>集成相册功能；<br>支持ajax登录注册；<br>支持附件回复&#x2F;登录可见；<br>支持评论邮件通知；<br>支持朋友圈式文章类型；<br>支持在线更新主题；<br>支持公告插件、音乐插件；<br>……更多特色可下载主题体验。</p><hr><p>主题下载：[作者发布页面][1]</p>]]></content>
+    
+    
+      
+      
+    <summary type="html">&lt;p&gt;Freewind主题是一款功能性较强，采用三栏布局、响应式自适应式设计的typecho免费主题，自带高贵黑、墨蓝、优雅白、默认黑四种配色，内置后台主题设置面板，支持站点设置、页面设置、站长设置、轮播图设置、友链设置、全局设置、评论设置以及其它设置等丰富的设置选项，是免费ty</summary>
+      
+    
+    
+    
+    <category term="sharing" scheme="https://www.najest.com/categories/sharing/"/>
+    
+    <category term="theme" scheme="https://www.najest.com/categories/theme/"/>
+    
+    
+    <category term="typecho" scheme="https://www.najest.com/tags/typecho/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>路易吉</title>
+    <link href="https://www.najest.com/memories/luigi.html"/>
+    <id>https://www.najest.com/memories/luigi.html</id>
+    <published>2022-04-15T01:50:00.000Z</published>
+    <updated>2026-12-21T05:41:32.186Z</updated>
+    
+    <content type="html"><![CDATA[<img src="https://pic.imgdb.cn/item/6245089327f86abb2a8c9780.jpg" alt="路易吉">]]></content>
+    
+    
+      
+      
+    <summary type="html">&lt;img src=&quot;https://pic.imgdb.cn/item/6245089327f86abb2a8c9780.jpg&quot; alt=&quot;路易吉&quot;&gt;
+</summary>
+      
+    
+    
+    
+    <category term="memories" scheme="https://www.najest.com/categories/memories/"/>
+    
+    
+  </entry>
+  
+  <entry>
+    <title>WordPress统计今日当天发布文章数量</title>
+    <link href="https://www.najest.com/tech-tricks/wordpress-count-today-posts.html"/>
+    <id>https://www.najest.com/tech-tricks/wordpress-count-today-posts.html</id>
+    <published>2022-04-02T01:29:00.000Z</published>
+    <updated>2026-12-21T05:41:32.183Z</updated>
+    
+    <content type="html"><![CDATA[<p>获取wordpress今天发布文章数量，即是获取0点到24点这个时间段发布的文章数量，实现方法是通过WP_Query类，今天分享的代码则是使用$wpdb对象查询数量库来统计。<br>把下面的函数放在主题的functions.php文件</p><pre><code class="hljs">function get_articles_count_today($post_type =&#39;post&#39;) {global $wpdb; //全局变量$result = $wpdb-&gt;get_var(    $wpdb-&gt;prepare(        &quot;SELECT COUNT(ID) &quot;.        &quot;FROM {$wpdb-&gt;posts} &quot;.        &quot;WHERE post_status=&#39;publish&#39; &quot;.            &quot;AND post_type= %s &quot;.            &quot;AND DATE_FORMAT(post_date_gmt, &#39;%%Y-%%m-%%d&#39;) = %s&quot;,        $post_type, date(&#39;Y-m-d&#39;, time())    ));return $result;}</code></pre><p>$post_type 参数是要获取的文章类型<br>调用代码</p><pre><code class="hljs">&lt;?php if(get_articles_count_today()){echo get_articles_count_today(); }?&gt;</code></pre><p>默认获取类型为post的文章数量。<br>如果要获取其它类型的文章数量，可以传递参数，如获取类型为page的数量</p><pre><code class="hljs">&lt;?php if(get_articles_count_today(&#39;page&#39;)){echo get_articles_count_today(&#39;page&#39;); }?&gt;</code></pre><p>参考：<a href="https://wordpress.stackexchange.com/questions/106383/count-posts-or-custom-post-types-from-last-24-hours-or-from-today">https://wordpress.stackexchange.com/questions/106383/count-posts-or-custom-post-types-from-last-24-hours-or-from-today</a></p>]]></content>
+    
+    
+      
+      
+    <summary type="html">&lt;p&gt;获取wordpress今天发布文章数量，即是获取0点到24点这个时间段发布的文章数量，实现方法是通过WP_Query类，今天分享的代码则是使用$wpdb对象查询数量库来统计。&lt;br&gt;把下面的函数放在主题的functions.php文件&lt;/p&gt;
+&lt;pre&gt;&lt;code clas</summary>
+      
+    
+    
+    
+    <category term="tech-tricks" scheme="https://www.najest.com/categories/tech-tricks/"/>
+    
+    
+  </entry>
+  
+  <entry>
+    <title>wordpress单篇页面url链接添加.html后缀</title>
+    <link href="https://www.najest.com/tech-tricks/wordpress-page-url-html-suffix.html"/>
+    <id>https://www.najest.com/tech-tricks/wordpress-page-url-html-suffix.html</id>
+    <published>2022-04-02T01:24:00.000Z</published>
+    <updated>2026-12-21T05:41:32.179Z</updated>
+    
+    <content type="html"><![CDATA[<p>无论是否开启伪静态，默认功能中wordpress的单页面url链接都不能设置包括 .html 在内的各种后缀，即使手动编辑固定链接添加“.html”也会被转码为“-html”形式，但是也并非完全不能设置，因为可以通过编辑函数代码或者直接使用wordpress插件实现，且比较简单，下面是提取自“.html on PAGES”插件的函数代码。</p><h2 id="操作步骤："><a href="#操作步骤：" class="headerlink" title="操作步骤："></a>操作步骤：</h2><p>1，把下面的代码添加在主题的 functions.php 文件：</p><pre><code class="hljs">add_action(&#39;init&#39;, &#39;html_page_permalink&#39;, -1);    function html_page_permalink() {global $wp_rewrite;if ( !strpos($wp_rewrite-&gt;get_page_permastruct(), &#39;.html&#39;)){$wp_rewrite-&gt;page_structure = $wp_rewrite-&gt;page_structure . &#39;.html&#39;;}}</code></pre><p>2，保存文件后，进入后台设置——固定链接中，重新保存一次设置即可生效。<br>3，代码生效后，wordpress页面链接自动带上 .html 后缀，原链接会失效，这样可以避免网站同一页面存在两个链接影响SEO优化。</p><p>PS：.html on PAGES插件是款很老的插件，虽然长年没更新，但是提取的代码可以正常使用。</p>]]></content>
+    
+    
+      
+      
+    <summary type="html">&lt;p&gt;无论是否开启伪静态，默认功能中wordpress的单页面url链接都不能设置包括 .html 在内的各种后缀，即使手动编辑固定链接添加“.html”也会被转码为“-html”形式，但是也并非完全不能设置，因为可以通过编辑函数代码或者直接使用wordpress插件实现，且比较</summary>
+      
+    
+    
+    
+    <category term="tech-tricks" scheme="https://www.najest.com/categories/tech-tricks/"/>
+    
+    
+  </entry>
+  
+  <entry>
+    <title>简短干净的小句子，适合做微信个性签名！</title>
+    <link href="https://www.najest.com/gossip/wechat-signature-quotes.html"/>
+    <id>https://www.najest.com/gossip/wechat-signature-quotes.html</id>
+    <published>2022-03-31T11:55:08.000Z</published>
+    <updated>2026-12-21T05:41:32.175Z</updated>
+    
+    <content type="html"><![CDATA[<p>1、外向是生活所需，孤独是自我享受。<br>Extroversion is necessary for life, and loneliness is self-enjoyment.<br>2、这人间烟火，风花雪月都好看，爱恨情仇都浪漫。<br>This human fireworks, romantic flowers and snow moon are good-looking, love and hate are romantic.<br>3、不必凡事都看透，装作不知道也算体谅。<br>You don’t have to see through everything. Pretend you don’t know.<br>4、得不到的总是最好的，失去的总是最珍贵的。<br>What you can’t get is always the best, and what you lose is always the most precious.<br>5、做个俗人，谈笑风生；没心没肺，没感情。<br>Be a laity, talk and laugh; No heart, no heart, no heart.<br>6、谋生的路上不抛弃良知，谋爱的路上不抛弃尊严。<br>Don’t abandon your conscience on the way to make a living, and don’t abandon your dignity on the way to love.<br>7、得不到的东西就别要，适可而止比什么都好。<br>Don’t take what you can’t get. It’s better to have enough than nothing.<br>8、你笑我朋友不多无一人，我笑你朋友虽多无一真。<br>You laugh at me for not having many friends, and I laugh at you for not having many friends.<br>9、高端玩家自由局，少谈恋爱多养鱼。<br>High-end players free board, less love and more fish.<br>10、宁可高傲到发霉，也不要低头委屈做谁的谁。<br>It is better to be proud and moldy than to bow your head and be wronged.<br>11、最终能轻易失去的，都谈不上遗憾。<br>What can be lost easily in the end is not a regret.<br>12、留不住的东西，就用力扔远一点。<br>If you can’t keep it, throw it away.</p>]]></content>
+    
+    
+      
+      
+    <summary type="html">&lt;p&gt;1、外向是生活所需，孤独是自我享受。&lt;br&gt;Extroversion is necessary for life, and loneliness is self-enjoyment.&lt;br&gt;2、这人间烟火，风花雪月都好看，爱恨情仇都浪漫。&lt;br&gt;This human fir</summary>
+      
+    
+    
+    
+    <category term="gossip" scheme="https://www.najest.com/categories/gossip/"/>
+    
+    
+    <category term="signature" scheme="https://www.najest.com/tags/signature/"/>
+    
+    <category term="short-and-clean" scheme="https://www.najest.com/tags/short-and-clean/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>WordPress恢复经典外观小工具插件classic-widgets</title>
+    <link href="https://www.najest.com/tech-tricks/wordpress-classic-widgets-plugin.html"/>
+    <id>https://www.najest.com/tech-tricks/wordpress-classic-widgets-plugin.html</id>
+    <published>2022-03-29T08:03:00.000Z</published>
+    <updated>2026-12-21T05:41:32.171Z</updated>
+    
+    <content type="html"><![CDATA[<p>自 WordPress 5.8 版本开始，后台外观的小工具更新为区块编辑模式，但目前还是有很多博主不习惯或者不喜欢新小工具编辑模式的，那么怎么恢复wordpress经典的外观小工具编辑模式？前面分享过wordpress恢复经典小工具设置界面的代码，这次分享的是恢复经典小工具的插件classic-widgets。</p><h2 id="官方介绍："><a href="#官方介绍：" class="headerlink" title="官方介绍："></a>官方介绍：</h2><p>经典小工具是 WordPress 团队维护的官方插件，用于恢复过去的经典 WordPress 小工具设置界面。此插件将至少维护至2022年，或维护至任何必要时候。</p><h2 id="安装使用："><a href="#安装使用：" class="headerlink" title="安装使用："></a>安装使用：</h2><p>classic-widgets 插件不提供设置界面，在后台——插件——安装插件中搜索 classic-widgets，安装成功后，启用即可恢复过去的经典 WordPress 小工具设置界面，并禁止使用区块编辑器管理小工具。</p><p>如果网站后台无法搜索插件，可以在下面的地址下载后安装</p><p>下载地址：<a href="https://cn.wordpress.org/plugins/classic-widgets/">https://cn.wordpress.org/plugins/classic-widgets/</a></p>]]></content>
+    
+    
+      
+      
+    <summary type="html">&lt;p&gt;自 WordPress 5.8 版本开始，后台外观的小工具更新为区块编辑模式，但目前还是有很多博主不习惯或者不喜欢新小工具编辑模式的，那么怎么恢复wordpress经典的外观小工具编辑模式？前面分享过wordpress恢复经典小工具设置界面的代码，这次分享的是恢复经典小工具</summary>
+      
+    
+    
+    
+    <category term="tech-tricks" scheme="https://www.najest.com/categories/tech-tricks/"/>
+    
+    
+    <category term="wordpress" scheme="https://www.najest.com/tags/wordpress/"/>
+    
+    <category term="block-editor" scheme="https://www.najest.com/tags/block-editor/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>免费精品wordpress博客资讯主题Blocksy</title>
+    <link href="https://www.najest.com/theme/wordpress-theme-blocksy.html"/>
+    <id>https://www.najest.com/theme/wordpress-theme-blocksy.html</id>
+    <published>2022-03-29T07:54:00.000Z</published>
+    <updated>2026-12-21T05:41:32.168Z</updated>
+    
+    <content type="html"><![CDATA[<p>Blocksy主题是一款快速轻量级的资讯型wordpress模板，整体采用白色图文排版，响应式结构，使用最新的web技术构建的，具有非常流畅的访问体验以及搜索引擎优化友好性，兼容IE11、Fiefox、Chrome和Safari等现代主流浏览器，不支持IE11以下版本的老浏览器。</p><p><img src="https://pic.imgdb.cn/item/6242bb1927f86abb2ad60fab.jpg"></p><p>Blocksy主题100%支持古登堡编辑器，主题提供语言包，可以翻译成任何语言，内置WooCommerce，提供众多功能选项，具有灵活的扩展定制性，通过该主题可以轻松搭建商业机构、商店、企业、教育、餐厅或博客等类型的网站，而且该主题与流行的WordPress页面生成器一起工作，包括Elementor、Beaver Builder、Visual Composer和Brizy。</p><p>主题下载：在网站后台搜索blocksy在线安装</p>]]></content>
+    
+    
+      
+      
+    <summary type="html">&lt;p&gt;Blocksy主题是一款快速轻量级的资讯型wordpress模板，整体采用白色图文排版，响应式结构，使用最新的web技术构建的，具有非常流畅的访问体验以及搜索引擎优化友好性，兼容IE11、Fiefox、Chrome和Safari等现代主流浏览器，不支持IE11以下版本的老浏</summary>
+      
+    
+    
+    
+    <category term="sharing" scheme="https://www.najest.com/categories/sharing/"/>
+    
+    <category term="theme" scheme="https://www.najest.com/categories/theme/"/>
+    
+    
+    <category term="wordpress" scheme="https://www.najest.com/tags/wordpress/"/>
+    
+    <category term="gutenberg" scheme="https://www.najest.com/tags/gutenberg/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>免费wordpress外链图床网站模板主题media</title>
+    <link href="https://www.najest.com/theme/wordpress-theme-media.html"/>
+    <id>https://www.najest.com/theme/wordpress-theme-media.html</id>
+    <published>2022-03-29T07:52:15.000Z</published>
+    <updated>2026-12-21T05:41:32.166Z</updated>
+    
+    <content type="html"><![CDATA[<p>演示网站较多，重复使用的图片也多，因此占用服务器空间也较多，为了节省服务器空间，决定使用图床存储外链调用的方式管理。但印象中似乎没有合适的图床源码，于是在综合考虑后决定使用wordpress的媒体功能制作一款wordpress图床主题。经过使用感觉良好，现免费共享给有需要的站长使用。</p><p><img src="https://pic.imgdb.cn/item/6242b9ed27f86abb2ad3058d.jpg"></p><h2 id="界面"><a href="#界面" class="headerlink" title="界面"></a>界面</h2><pre><code class="hljs">主题界面很简单，只有列表页和详情页两种页面。列表页展示的信息有Banner图、搜索框、图片列表、页脚说明。详情页显示图片、标题、名称、类型、大小、标签。</code></pre><h2 id="功能"><a href="#功能" class="headerlink" title="功能"></a>功能</h2><pre><code class="hljs">基于clipboard插件的一键复制图片外链功能。基于infinite-scroll插件的点击更多列表无限加载功能。</code></pre><h2 id="优化"><a href="#优化" class="headerlink" title="优化"></a>优化</h2><pre><code class="hljs">后台剔除了文章、链接、评论、插件、工具、更新模块，以及禁用了一系列功能，所以这是款单纯wordpress外链图片主题。媒体增加标签功能，前台搜索关键词匹配这里的标签别名。存在一个bug，标签后面数量始终显示是0，找不到原因，由于不影响使用，所以就由它了。修改了媒体保存路径，原来 wp-content/uploads 修改为 uploads。</code></pre><h2 id="使用说明"><a href="#使用说明" class="headerlink" title="使用说明"></a>使用说明</h2><pre><code class="hljs">Banner图：替换主题文件夹 images 下的图片保存路径：在后台——设置——媒体中修改，路径不能是 wp-content/uploads需要启用伪静态</code></pre><p>主题整体代码都很简单，可以根据自己的需求修改。</p><p>主题下载：<a href="http://files.boke8.net/dl/452">http://files.boke8.net/dl/452</a></p>]]></content>
+    
+    
+      
+      
+    <summary type="html">&lt;p&gt;演示网站较多，重复使用的图片也多，因此占用服务器空间也较多，为了节省服务器空间，决定使用图床存储外链调用的方式管理。但印象中似乎没有合适的图床源码，于是在综合考虑后决定使用wordpress的媒体功能制作一款wordpress图床主题。经过使用感觉良好，现免费共享给有需要的</summary>
+      
+    
+    
+    
+    <category term="sharing" scheme="https://www.najest.com/categories/sharing/"/>
+    
+    <category term="theme" scheme="https://www.najest.com/categories/theme/"/>
+    
+    
+    <category term="wordpress" scheme="https://www.najest.com/tags/wordpress/"/>
+    
+    <category term="external-image-hosting" scheme="https://www.najest.com/tags/external-image-hosting/"/>
+    
+    <category term="image-hosting-theme" scheme="https://www.najest.com/tags/image-hosting-theme/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>洁净简约的WordPress摄影作者博客主题Clearwork</title>
+    <link href="https://www.najest.com/theme/wordpress-theme-clearwork.html"/>
+    <id>https://www.najest.com/theme/wordpress-theme-clearwork.html</id>
+    <published>2022-03-29T07:46:00.000Z</published>
+    <updated>2026-12-21T05:41:32.163Z</updated>
+    
+    <content type="html"><![CDATA[<p>Clearwork是国外的一款免费wordpress主题，简洁的设计风格，图片瀑布流的排版，左右两栏布局，采用响应式结构，支持视网膜高分辨率设备，内置主题设置面板，提供灵活的布局选项，整体设计适用图片型博客网站，如摄影博客、旅游博客、设计博客等，主题代码经过搜索引擎优化，可为网站提供良好的SEO协助。</p><h2 id="主题特点："><a href="#主题特点：" class="headerlink" title="主题特点："></a><img src="https://pic.imgdb.cn/item/6242b90227f86abb2ad08e23.jpg"><br>主题特点：</h2><p>内置后台主题设置面板；<br>支持自定义指定区域颜色；<br>支持设置网站最大宽度；<br>支持视频，音频，图像和图库滑块文章格式；<br>支持 alignwide 和 alignfull Gutenberg 块；<br>支持.po &#x2F; .mo文件；<br>兼容最新版本Firefox，Chrome，Safari，Opera和IE浏览器。<br>主题演示：<a href="http://demo.alx.media/clearwork/">http://demo.alx.media/clearwork/</a><br>主题下载：<a href="https://wordpress.org/themes/clearwork/">https://wordpress.org/themes/clearwork/</a></p>]]></content>
+    
+    
+      
+      
+    <summary type="html">&lt;p&gt;Clearwork是国外的一款免费wordpress主题，简洁的设计风格，图片瀑布流的排版，左右两栏布局，采用响应式结构，支持视网膜高分辨率设备，内置主题设置面板，提供灵活的布局选项，整体设计适用图片型博客网站，如摄影博客、旅游博客、设计博客等，主题代码经过搜索引擎优化，可</summary>
+      
+    
+    
+    
+    <category term="sharing" scheme="https://www.najest.com/categories/sharing/"/>
+    
+    <category term="theme" scheme="https://www.najest.com/categories/theme/"/>
+    
+    
+    <category term="wordpress" scheme="https://www.najest.com/tags/wordpress/"/>
+    
+    <category term="photography-blog" scheme="https://www.najest.com/tags/photography-blog/"/>
+    
+    <category term="travel-blog" scheme="https://www.najest.com/tags/travel-blog/"/>
+    
+    <category term="design-blog" scheme="https://www.najest.com/tags/design-blog/"/>
+    
+    <category term="clearwork" scheme="https://www.najest.com/tags/clearwork/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>免费WordPress个人工作室网站主题Truenorth</title>
+    <link href="https://www.najest.com/theme/wordpress-theme-truenorth.html"/>
+    <id>https://www.najest.com/theme/wordpress-theme-truenorth.html</id>
+    <published>2022-03-29T07:36:00.000Z</published>
+    <updated>2026-12-21T05:41:32.161Z</updated>
+    
+    <content type="html"><![CDATA[<p>这是一款素雅风格、以作品展示为主的wordpress免费主题，首页展示作品集、个人介绍，内置了多种不同排版形式的列表模块和内容模板，整体设计主要为突出个人工作重点，展示个人专业水平，非常适合设计师、摄影、旅游博主等个人工作室网站。</p><h2 id="主题特点："><a href="#主题特点：" class="headerlink" title="主题特点："></a><img src="https://pic.imgdb.cn/item/6242b8a827f86abb2acf8adb.jpg"><br>主题特点：</h2><p>自适应PC、手机设置；<br>支持主题设置选项面板；<br>支持自定义小工具；<br>支持多种内容类型排版布局；<br>支持导入演示站数据；<br>有助于搜索引擎优化；<br>兼容主流现代化浏览器。<br>演示地址：<a href="https://www.cssigniter.com/preview/truenorth/">https://www.cssigniter.com/preview/truenorth/</a><br>官方下载：<a href="https://www.cssigniter.com/themes/truenorth/%EF%BC%88%E9%9C%80%E8%A6%81%E6%B3%A8%E5%86%8C%EF%BC%89">https://www.cssigniter.com/themes/truenorth/（需要注册）</a><br>使用文档：<a href="https://www.cssigniter.com/docs/truenorth/">https://www.cssigniter.com/docs/truenorth/</a></p>]]></content>
+    
+    
+      
+      
+    <summary type="html">&lt;p&gt;这是一款素雅风格、以作品展示为主的wordpress免费主题，首页展示作品集、个人介绍，内置了多种不同排版形式的列表模块和内容模板，整体设计主要为突出个人工作重点，展示个人专业水平，非常适合设计师、摄影、旅游博主等个人工作室网站。&lt;/p&gt;
+&lt;h2 id=&quot;主题特点：&quot;&gt;&lt;a</summary>
+      
+    
+    
+    
+    <category term="sharing" scheme="https://www.najest.com/categories/sharing/"/>
+    
+    <category term="theme" scheme="https://www.najest.com/categories/theme/"/>
+    
+    
+    <category term="wordpress" scheme="https://www.najest.com/tags/wordpress/"/>
+    
+    <category term="free-theme" scheme="https://www.najest.com/tags/free-theme/"/>
+    
+    <category term="designer" scheme="https://www.najest.com/tags/designer/"/>
+    
+    <category term="studio-website" scheme="https://www.najest.com/tags/studio-website/"/>
+    
+  </entry>
+  
+</feed>

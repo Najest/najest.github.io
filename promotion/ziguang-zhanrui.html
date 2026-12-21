@@ -1,0 +1,938 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/favicon.ico">
+  <link rel="icon" href="/img/favicon.ico">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="najest&#39;s Yang">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="11月9日，紫光展锐举办秋季发布会。会上发布了搭载展锐5G芯片的联通第二代5G CPE VN007+、展锐5G射频前端完整解决方案、业界首款面向5G R16的NB-IoT芯片V8811、智能座舱芯片解决方案A7862、国内首颗车规级双频定位芯片A2395、旗舰级智能手表平台W517等一系列重磅产品。全面5G芯实力：提供从基带到射频、覆盖全场景的5G解决方案2019年2月，紫光展锐在巴塞罗那发布了自">
+<meta property="og:type" content="article">
+<meta property="og:title" content="紫光展锐召开秋季发布会 推出从基带到射频的全面5G芯片解决方案">
+<meta property="og:url" content="https://www.najest.com/promotion/ziguang-zhanrui.html">
+<meta property="og:site_name" content="Najest&#39;s Blog">
+<meta property="og:description" content="11月9日，紫光展锐举办秋季发布会。会上发布了搭载展锐5G芯片的联通第二代5G CPE VN007+、展锐5G射频前端完整解决方案、业界首款面向5G R16的NB-IoT芯片V8811、智能座舱芯片解决方案A7862、国内首颗车规级双频定位芯片A2395、旗舰级智能手表平台W517等一系列重磅产品。全面5G芯实力：提供从基带到射频、覆盖全场景的5G解决方案2019年2月，紫光展锐在巴塞罗那发布了自">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="http://image.uczzd.cn/14151263574010656081.jpg?id=0&from=export">
+<meta property="article:published_time" content="2020-11-11T15:18:06.000Z">
+<meta property="article:modified_time" content="2026-12-21T05:41:21.162Z">
+<meta property="article:author" content="najest&#39;s Yang">
+<meta property="article:tag" content="5g">
+<meta property="article:tag" content="baseband">
+<meta property="article:tag" content="unisoc">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="http://image.uczzd.cn/14151263574010656081.jpg?id=0&from=export">
+  
+  
+  
+  <title>紫光展锐召开秋季发布会 推出从基带到射频的全面5G芯片解决方案 - Najest&#39;s Blog</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+  
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_4664710_i64gniz145i.css">
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"www.najest.com","root":"/","version":"1.9.8","typing":{"enable":true,"typeSpeed":99,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2018-05-31T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="Najest's Blog" type="application/atom+xml">
+</head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 60vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>我在人间贩卖黄昏🌆</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/links/" target="_self">
+                <i class="iconfont icon-link-fill"></i>
+                <span>友链</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/atom.xml" target="_self">
+                <i class="iconfont icon-rss-fill"></i>
+                <span>RSS</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/sitemap.xml" target="_self">
+                <i class="iconfont icon-list"></i>
+                <span>地图</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>首页</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/archives/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-archive-fill"></i>
+                  <span>归档</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-category-fill"></i>
+                  <span>分类</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/tags/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-tags-fill"></i>
+                  <span>标签</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>关于</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/links/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-link-fill"></i>
+                  <span>友链</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/atom.xml" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-rss-fill"></i>
+                  <span>RSS</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/sitemap.xml" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-list"></i>
+                  <span>地图</span>
+                </div>
+              </a>
+            </div>
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>搜索</span>
+              </div>
+            </a>
+          </div>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="开灯"
+               data-label-dark="关灯">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">关灯</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/banner-default.png') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.5)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="紫光展锐召开秋季发布会 推出从基带到射频的全面5G芯片解决方案"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2020-11-11 23:18" pubdate>
+          2020年11月11日 晚上
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          2.9k 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          24 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">紫光展锐召开秋季发布会 推出从基带到射频的全面5G芯片解决方案</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <p>11月9日，紫光展锐举办秋季发布会。会上发布了搭载展锐5G芯片的联通第二代5G CPE VN007+、展锐5G射频前端完整解决方案、业界首款面向5G R16的NB-IoT芯片V8811、智能座舱芯片解决方案A7862、国内首颗车规级双频定位芯片A2395、旗舰级智能手表平台W517等一系列重磅产品。<br><strong>全面5G芯实力：提供从基带到射频、覆盖全场景的5G解决方案</strong><br>2019年2月，紫光展锐在巴塞罗那发布了自主开发的5G技术平台马卡鲁1.0和5G基带芯片春藤V510，单芯片支持2&#x2F;3&#x2F;4&#x2F;5G，完全支持NSA和SA。目前，搭载该芯片的5G手机、5G CPE、5G模组等移动终端已实现上市商用。2020年2月，紫光展锐推出虎贲T7520，是业界首款采用6nm EUV先进制程工艺的5G SoC。<br>继推出了5G基带芯片、5G SoC之后，此次紫光展锐正式发布了5G射频前端解决方案，提供从基带到射频的全面5G芯片解决方案。同时，针对物联网场景，紫光展锐推出了首款5G R16 NB-IoT芯片V8811。<br><strong>5G射频前端解决方案</strong><br>在发布会上，紫光展锐推出了5G射频前端解决方案。据介绍，该解决方案可满足多类复杂场景对5G的需求，并为用户带来出色的续航时间、通话质量、数据传输速率和网络覆盖范围。<br><img src="http://image.uczzd.cn/14151263574010656081.jpg?id=0&from=export" srcset="/img/loading.gif" lazyload><br>紫光展锐5G射频前端解决方案采用模组化设计，集成了功率放大器（PA）、开关、滤波器和低噪声放大器（LNA）等器件，比业界平均水平的通路损耗降低15%、尺寸减小20%，从而为纤薄的智能手机带来更大的设计空间。<br><img src="http://image.uczzd.cn/6004406809899151123.jpg?id=0&from=export" srcset="/img/loading.gif" lazyload><br>据悉，作为国内首个发布5G射频前端total solution的企业，紫光展锐推出的5G射频前端在国内公开市场现有方案中最为完整，可提供整个射频前端所需的有源芯片：从客户参考设计开始，到器件选型、匹配调试和量产跟踪，整体交付周期比业界平均水平缩短20%，从而缩短了客户产品开发时间并简化了开发工作。<br><strong>首款5G R16 NB-IoT芯片V8811</strong><br>紫光展锐V8811是基于最新冻结的3GPP R16标准设计的5G NB-IoT芯片，可以与5G NR网络共存并接入5G核心网。据了解，V8811让NB-IoT终端产品从传统的静态应用向动态应用升级，进而承载更多2G退网过程中的新应用场景需要，最终将低功耗窄带物联网产品带入5G新纪元。<br>V8811作为面向5G R16的NB-IoT芯片，除了在通信能力方面，还在安全、可靠、省电等特性上带来了创新。具体而言，V8811是业界首个支持国密算法+PSALevel2的NB-IoT芯片，同时也是展锐首款工规级5GNB-IoT芯片。此外，面对千行百业对低功耗窄带物联网产品省电的追求，V8811通过全场景省电技术，使其功耗表现比上一代产品优化了50%。<br><img src="http://image.uczzd.cn/13955750759455958051.jpg?id=0&from=export" srcset="/img/loading.gif" lazyload><br><strong>面向未来的智能座舱芯片解决方案A7862</strong><br>紫光展锐还推出了八核SoC智能座舱解决方案A7862。据介绍，相比当前业界大多数传统方案，展锐的芯片级解决方案集成度更高。<br>A7862采用12nm先进工艺，集成8核ARM DynamIQ架构CPU（2 * A75 + 6 * A55）和ARM Mali G52 MP2 GPU。其CPU多核处理能力比友商同类产品高89%，GPU处理能力高3.4倍；A7862的八核CPU配置超过目前95%的市场同类产品。同时，A7862集成AI增强和VDSP(视觉信号处理器)，提供比业界友商平均水平高2倍的AI算力。<br>此外，A7862集成2GGG蜂窝通信以及Wi-Fi + BT &#x2F; BLE + FM + GNSS等完整通信能力，可实现智能车载应用的“时刻在线”。<br><img src="http://image.uczzd.cn/4866582998345628677.jpg?id=0&from=export" srcset="/img/loading.gif" lazyload><br><strong>车规级双频定位芯片A2395</strong><br>作为国内首颗车规级双频高精度定位芯片，A2395支持GNSS双频多模、L1+L5双频定位以及全球主流定位系统，可提供厘米级高精度定位，定位精度相比单频产品提高10倍。A2395还具备车规级品质，让用户的驾乘体验更安全可靠。<br>据了解，A2395使用22nm制程工艺，具有低功耗特性，高度集成射频、基带、电源管理于一体。此外，A2395采用全国产CPU, 支持浮点运算和MPU，最高频率运行在400MHz。<br><img src="http://image.uczzd.cn/15043002880801701614.jpg?id=0&from=export" srcset="/img/loading.gif" lazyload><br><strong>旗舰级智能手表平台W517</strong><br>紫光展锐还正式发布旗舰智能手表平台 — W517。据了解，W517性能全面升级，由四核处理器组成，采用先进的12nm制程工艺、无级变速调节的系统调度技术，从SOC、调制解调器、操作系统、存储四个维度进行全面的功耗优化，整体功耗比同档竞品降低10%，可为终端提供更强劲的续航实力。<br><img src="http://image.uczzd.cn/3623011641125327389.jpg?id=0&from=export" srcset="/img/loading.gif" lazyload><br><strong>做数字世界的生态承载者</strong><br>值得一提的是，在本次发布会上，紫光展锐CEO楚庆阐释了新展锐的企业战略——“人民的数字世界”。他表示：“大多数人的需要就是人民的需要，也是我们服务的对象。打造人民的数字世界是构成展锐一切产品的核心理念，希望人人用得起，处处都好用。数字世界有两个非常基础的元素，一是连接，二是智能, 这两个元素会在我们所有产品里普遍存在。连接和智能是未来科技的两面旗帜，也是展锐产品及技术发展的两大指向。”<br>在楚庆看来，高科技产业是构建数字世界的主力军。而若想了解一个产业，最重要的是看产业形态，研究高科技产业不能简单照搬传统产业的“产业链”概念，运用生态概念更为适合。其中，主芯片平台在数字生态中发挥基础性作用。<br><strong>加速5G商用落地 一系列5G战略合作与5G终端来袭</strong><br>此外，在发布会上，中国电信移动终端运营中心副总经理陈力分享了中国电信5G发展最新进展和规划，以及与紫光展锐的合作情况：“5G时代是云和网相互融合的时代，中国电信认为云网融合有4个含义，网是基础，云为关键，网随云动，云网一体。基于云网能力全场景端到端的合作，将是未来中国电信落实云网融合战略的重点。其中，云终端是落实云网融合的重要产品之一。中国电信希望通过与紫光展锐的合作，共同加速云终端产业的发展壮大，为消费者带来全新的5G+云网融合的应用体验。”<br>中国移动通信集团终端有限公司副总经理汪恒江在发布会上表示：“今年初紫光展锐发布了采用6纳米先进制程的T7520，中国移动期待这样的5G产品能够在接下来的终端发展中起到积极作用，期待与紫光展锐在5G芯片、5G终端、5G性能提升、品牌合作等多方面展开持续深入的合作。明年产业将面临700M、VoNR、网络切片等一系列技术机遇，期待展锐这样的芯片公司在底层提供技术支持，并携手产业在5G赋能千行百业的过程中起到更大的作用”。<br>中国联通终端与渠道支撑中心&#x2F;联通华盛通信有限公司副总经理陈丰伟表示：“紫光展锐是全球主要5G芯片厂商之一，也是中国联通的战略合作伙伴。中国联通与紫光展锐将在5G发展方面持续合作，面向未来推动5G发展，让紫光展锐的芯片可以赋能更多的手机、模组以及泛智能终端，让终端产业链上更多的伙伴享受到双方合作的红利，让广大消费者和行业用户能更好地享受5G带来的智慧体验。”<br>据悉，此次中国联通携手紫光展锐发布了全球首款支持完整3GPP标准化网络切片和eSIM的5G CPE VN007+，在给用户带来5G高速体验的同时，也有利于推动千行百业加速迈入万物互联的智能社会。<br><img src="http://image.uczzd.cn/3029250808860421602.jpg?id=0&from=export" srcset="/img/loading.gif" lazyload></p>
+
+                
+              </div>
+            
+            <div style="text-align: center; margin: auto;"><!--自己添加的打赏模块：开始-->
+              <!--如果主题的  _config.yml 中开启打赏-->
+                <hr><!--放一条水平线与文章正文内容区分-->
+                <div style="background-color: #663399; border: none; color: white; padding: 15px 32px; text-align: center; text-decoration: none; display: inline-block; border-radius: 8px;margin-bottom: 10px;"><!-- 显示“打赏支持”的盒子-->
+                 <!--如果博客语言是中文，就显示“赞赏支持”，非中文一律显示“Donate”-->
+                  打赏支持
+                	
+              </div>
+                <div style="font-size: 14px;margin-bottom: 10px;">
+                “每一次提笔的我们，就像街边的街头艺人，用笔唱着自己的歌谣。 如果有一天您感动了，那么期待您请我来一杯咖啡☕,感谢您打赏赞助！” <!--在主题的 _config.yml 中设置打赏提示语-->
+              </div>
+                <div style="width: auto; height: auto; max-width: 600px; max-height: 600px; text-align: center; margin: auto; "><!--两张二维码强制放在同一行，以免换行，强制设定图片的宽度随页面的变化而变化，图片最大宽度为300 px-->
+                <img src="/img/alipay.png" srcset="/img/loading.gif" lazyload style="width: auto; height:auto; max-width: 50%;"><img src="/img/wechatpay.png" srcset="/img/loading.gif" lazyload style="width: auto; height: auto; max-width: 50%;"><!--在主题的 _config.yaml 中设置打赏二维码图片-->
+              </div>
+              
+            </div> <!--自己添加的打赏模块：结束-->
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/promotion/" class="category-chain-item">promotion</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/unisoc/" class="print-no-link">#unisoc</a>
+      
+        <a href="/tags/baseband/" class="print-no-link">#baseband</a>
+      
+        <a href="/tags/5g/" class="print-no-link">#5g</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>紫光展锐召开秋季发布会 推出从基带到射频的全面5G芯片解决方案</div>
+      <div>https://www.najest.com/promotion/ziguang-zhanrui.html</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>najest's Yang</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2020年11月11日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="NC - 非商业性使用">
+                    <i class="iconfont icon-cc-nc"></i>
+                  </span>
+                </a>
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="SA - 相同方式共享">
+                    <i class="iconfont icon-cc-sa"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/gossip/douyin-and-kuaishou.html" title="抖音、快手抢滩“第一股”">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">抖音、快手抢滩“第一股”</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/promotion/base-station.html" title="我和我的基站, 为中国移动5G点赞">
+                        <span class="hidden-mobile">我和我的基站, 为中国移动5G点赞</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    function isExpandAllEnabled() {
+      return CONFIG.toc && CONFIG.toc.expand_all === true;
+    }
+    function expandAllToc() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .tocbot-is-collapsed').removeClass('tocbot-is-collapsed');
+    }
+    function updateTocToggle($li, $childList) {
+      var $toggle = $li.children('.toc-toggle');
+      if ($toggle.length === 0) { return; }
+      var collapsed = $childList.hasClass('tocbot-is-collapsed');
+      $toggle
+        .toggleClass('toc-toggle-collapsed', collapsed)
+        .toggleClass('toc-toggle-expanded', !collapsed);
+    }
+    function bindTocToggle() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .toc-list-item').each(function() {
+        var $li = jQuery(this);
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) {
+          if ($li.children('.toc-toggle').length === 0) {
+            $li.prepend('<span class="toc-toggle toc-toggle-placeholder" aria-hidden="true">›</span>');
+          }
+          return;
+        }
+
+        if ($li.children('.toc-toggle').length === 0) {
+          $li.prepend('<span class="toc-toggle toc-toggle-expanded" aria-hidden="true">›</span>');
+        }
+        updateTocToggle($li, $childList);
+      });
+      jQuery('#toc-body').off('click.tocToggle').on('click.tocToggle', '.toc-toggle', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $li = jQuery(this).parent('.toc-list-item');
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) { return; }
+        $childList.toggleClass('tocbot-is-collapsed');
+        updateTocToggle($li, $childList);
+      });
+      if (!window.__tocToggleObserver) {
+        window.__tocToggleObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type !== 'attributes' || mutation.attributeName !== 'class') { return; }
+            var $list = jQuery(mutation.target);
+            var $li = $list.parent('.toc-list-item');
+            if ($li.length === 0) { return; }
+            updateTocToggle($li, $list);
+          });
+        });
+        jQuery('#toc-body ol').each(function() {
+          window.__tocToggleObserver.observe(this, { attributes: true });
+        });
+      }
+    }
+    var tocConfig = Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc);
+    if (isExpandAllEnabled()) {
+      tocConfig.collapseDepth = 6;
+    }
+    window.tocbot.init(tocConfig);
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+    expandAllToc();
+    bindTocToggle();
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+        expandAllToc();
+        bindTocToggle();
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>
