@@ -3,11 +3,11 @@
   <title>Najest&#39;s Blog</title>
   
   <subtitle>一个随心随性的博客</subtitle>
-  <link href="https://www.najest.com/atom.xml" rel="self"/>
+  <link href="https://najest.com/atom.xml" rel="self"/>
   
-  <link href="https://www.najest.com/"/>
+  <link href="https://najest.com/"/>
   <updated>2026-12-21T05:52:43.116Z</updated>
-  <id>https://www.najest.com/</id>
+  <id>https://najest.com/</id>
   
   <author>
     <name>najest&#39;s Yang</name>
@@ -18,8 +18,8 @@
   
   <entry>
     <title>防止浏览器开发者工具打开及禁用F12等快捷键分析与探讨</title>
-    <link href="https://www.najest.com/analysis-and-discussion/prevent-browser-devtools-shortcuts.html"/>
-    <id>https://www.najest.com/analysis-and-discussion/prevent-browser-devtools-shortcuts.html</id>
+    <link href="https://najest.com/analysis-and-discussion/prevent-browser-devtools-shortcuts.html"/>
+    <id>https://najest.com/analysis-and-discussion/prevent-browser-devtools-shortcuts.html</id>
     <published>2025-08-18T05:00:00.000Z</published>
     <updated>2026-12-21T05:52:43.116Z</updated>
     
@@ -33,29 +33,29 @@
     
     
     
-    <category term="browser" scheme="https://www.najest.com/categories/browser/"/>
+    <category term="browser" scheme="https://najest.com/categories/browser/"/>
     
-    <category term="javascript" scheme="https://www.najest.com/categories/javascript/"/>
+    <category term="javascript" scheme="https://najest.com/categories/javascript/"/>
     
-    <category term="debug" scheme="https://www.najest.com/categories/debug/"/>
+    <category term="debug" scheme="https://najest.com/categories/debug/"/>
     
-    <category term="analysis-and-discussion" scheme="https://www.najest.com/categories/analysis-and-discussion/"/>
+    <category term="analysis-and-discussion" scheme="https://najest.com/categories/analysis-and-discussion/"/>
     
     
-    <category term="browser" scheme="https://www.najest.com/tags/browser/"/>
+    <category term="browser" scheme="https://najest.com/tags/browser/"/>
     
-    <category term="f12" scheme="https://www.najest.com/tags/f12/"/>
+    <category term="f12" scheme="https://najest.com/tags/f12/"/>
     
-    <category term="debug" scheme="https://www.najest.com/tags/debug/"/>
+    <category term="debug" scheme="https://najest.com/tags/debug/"/>
     
-    <category term="analysis-and-discussion" scheme="https://www.najest.com/tags/analysis-and-discussion/"/>
+    <category term="analysis-and-discussion" scheme="https://najest.com/tags/analysis-and-discussion/"/>
     
   </entry>
   
   <entry>
     <title>Black Myth: Wukong wallpaper</title>
-    <link href="https://www.najest.com/wallpaper/black-myth-wukong-wallpaper.html"/>
-    <id>https://www.najest.com/wallpaper/black-myth-wukong-wallpaper.html</id>
+    <link href="https://najest.com/wallpaper/black-myth-wukong-wallpaper.html"/>
+    <id>https://najest.com/wallpaper/black-myth-wukong-wallpaper.html</id>
     <published>2024-08-27T07:08:06.000Z</published>
     <updated>2026-12-21T05:52:43.108Z</updated>
     
@@ -69,31 +69,31 @@
     
     
     
-    <category term="black-myth-wukong" scheme="https://www.najest.com/categories/black-myth-wukong/"/>
+    <category term="black-myth-wukong" scheme="https://najest.com/categories/black-myth-wukong/"/>
     
-    <category term="black-myth" scheme="https://www.najest.com/categories/black-myth/"/>
+    <category term="black-myth" scheme="https://najest.com/categories/black-myth/"/>
     
-    <category term="wukong" scheme="https://www.najest.com/categories/wukong/"/>
+    <category term="wukong" scheme="https://najest.com/categories/wukong/"/>
     
-    <category term="wallpaper" scheme="https://www.najest.com/categories/wallpaper/"/>
+    <category term="wallpaper" scheme="https://najest.com/categories/wallpaper/"/>
     
     
-    <category term="black-myth-wukong" scheme="https://www.najest.com/tags/black-myth-wukong/"/>
+    <category term="black-myth-wukong" scheme="https://najest.com/tags/black-myth-wukong/"/>
     
-    <category term="wallpaper" scheme="https://www.najest.com/tags/wallpaper/"/>
+    <category term="wallpaper" scheme="https://najest.com/tags/wallpaper/"/>
     
-    <category term="sharing" scheme="https://www.najest.com/tags/sharing/"/>
+    <category term="sharing" scheme="https://najest.com/tags/sharing/"/>
     
-    <category term="black-myth" scheme="https://www.najest.com/tags/black-myth/"/>
+    <category term="black-myth" scheme="https://najest.com/tags/black-myth/"/>
     
-    <category term="wukong" scheme="https://www.najest.com/tags/wukong/"/>
+    <category term="wukong" scheme="https://najest.com/tags/wukong/"/>
     
   </entry>
   
   <entry>
     <title>Test</title>
-    <link href="https://www.najest.com/example/test.html"/>
-    <id>https://www.najest.com/example/test.html</id>
+    <link href="https://najest.com/example/test.html"/>
+    <id>https://najest.com/example/test.html</id>
     <published>2024-08-10T02:00:00.000Z</published>
     <updated>2026-12-21T05:52:43.112Z</updated>
     
@@ -107,25 +107,25 @@
     
     
     
-    <category term="original" scheme="https://www.najest.com/categories/original/"/>
+    <category term="original" scheme="https://najest.com/categories/original/"/>
     
-    <category term="article" scheme="https://www.najest.com/categories/article/"/>
+    <category term="article" scheme="https://najest.com/categories/article/"/>
     
-    <category term="example" scheme="https://www.najest.com/categories/example/"/>
+    <category term="example" scheme="https://najest.com/categories/example/"/>
     
     
-    <category term="hexo" scheme="https://www.najest.com/tags/hexo/"/>
+    <category term="hexo" scheme="https://najest.com/tags/hexo/"/>
     
-    <category term="fluid" scheme="https://www.najest.com/tags/fluid/"/>
+    <category term="fluid" scheme="https://najest.com/tags/fluid/"/>
     
-    <category term="test" scheme="https://www.najest.com/tags/test/"/>
+    <category term="test" scheme="https://najest.com/tags/test/"/>
     
   </entry>
   
   <entry>
     <title>小说《红玫瑰与白玫瑰》全文电子版下载阅读</title>
-    <link href="https://www.najest.com/sharing/red-and-white-rose-novel.html"/>
-    <id>https://www.najest.com/sharing/red-and-white-rose-novel.html</id>
+    <link href="https://najest.com/sharing/red-and-white-rose-novel.html"/>
+    <id>https://najest.com/sharing/red-and-white-rose-novel.html</id>
     <published>2022-04-25T04:03:00.000Z</published>
     <updated>2026-12-21T05:41:32.210Z</updated>
     
@@ -139,23 +139,23 @@
     
     
     
-    <category term="mind-literature" scheme="https://www.najest.com/categories/mind-literature/"/>
+    <category term="mind-literature" scheme="https://najest.com/categories/mind-literature/"/>
     
-    <category term="sharing" scheme="https://www.najest.com/categories/sharing/"/>
+    <category term="sharing" scheme="https://najest.com/categories/sharing/"/>
     
     
-    <category term="eileen-chang" scheme="https://www.najest.com/tags/eileen-chang/"/>
+    <category term="eileen-chang" scheme="https://najest.com/tags/eileen-chang/"/>
     
-    <category term="red-rose" scheme="https://www.najest.com/tags/red-rose/"/>
+    <category term="red-rose" scheme="https://najest.com/tags/red-rose/"/>
     
-    <category term="white-rose" scheme="https://www.najest.com/tags/white-rose/"/>
+    <category term="white-rose" scheme="https://najest.com/tags/white-rose/"/>
     
   </entry>
   
   <entry>
     <title>始于初见，止于终老</title>
-    <link href="https://www.najest.com/mind-literature/love-from-first-sight.html"/>
-    <id>https://www.najest.com/mind-literature/love-from-first-sight.html</id>
+    <link href="https://najest.com/mind-literature/love-from-first-sight.html"/>
+    <id>https://najest.com/mind-literature/love-from-first-sight.html</id>
     <published>2022-04-22T06:42:40.000Z</published>
     <updated>2026-12-21T05:41:32.207Z</updated>
     
@@ -172,25 +172,25 @@
     
     
     
-    <category term="mind-literature" scheme="https://www.najest.com/categories/mind-literature/"/>
+    <category term="mind-literature" scheme="https://najest.com/categories/mind-literature/"/>
     
     
-    <category term="emotional-quotes" scheme="https://www.najest.com/tags/emotional-quotes/"/>
+    <category term="emotional-quotes" scheme="https://najest.com/tags/emotional-quotes/"/>
     
-    <category term="love-quotes" scheme="https://www.najest.com/tags/love-quotes/"/>
+    <category term="love-quotes" scheme="https://najest.com/tags/love-quotes/"/>
     
-    <category term="classic-quotes" scheme="https://www.najest.com/tags/classic-quotes/"/>
+    <category term="classic-quotes" scheme="https://najest.com/tags/classic-quotes/"/>
     
-    <category term="love" scheme="https://www.najest.com/tags/love/"/>
+    <category term="love" scheme="https://najest.com/tags/love/"/>
     
-    <category term="emotion" scheme="https://www.najest.com/tags/emotion/"/>
+    <category term="emotion" scheme="https://najest.com/tags/emotion/"/>
     
   </entry>
   
   <entry>
     <title>不解释的人生，才是真正强大的人生</title>
-    <link href="https://www.najest.com/mind-literature/life-without-explanation.html"/>
-    <id>https://www.najest.com/mind-literature/life-without-explanation.html</id>
+    <link href="https://najest.com/mind-literature/life-without-explanation.html"/>
+    <id>https://najest.com/mind-literature/life-without-explanation.html</id>
     <published>2022-04-22T06:38:00.000Z</published>
     <updated>2026-12-21T05:41:32.205Z</updated>
     
@@ -207,23 +207,23 @@
     
     
     
-    <category term="mind-literature" scheme="https://www.najest.com/categories/mind-literature/"/>
+    <category term="mind-literature" scheme="https://najest.com/categories/mind-literature/"/>
     
     
-    <category term="emotional-quotes" scheme="https://www.najest.com/tags/emotional-quotes/"/>
+    <category term="emotional-quotes" scheme="https://najest.com/tags/emotional-quotes/"/>
     
-    <category term="classic-quotes" scheme="https://www.najest.com/tags/classic-quotes/"/>
+    <category term="classic-quotes" scheme="https://najest.com/tags/classic-quotes/"/>
     
-    <category term="life-quotes" scheme="https://www.najest.com/tags/life-quotes/"/>
+    <category term="life-quotes" scheme="https://najest.com/tags/life-quotes/"/>
     
-    <category term="mood-quotes" scheme="https://www.najest.com/tags/mood-quotes/"/>
+    <category term="mood-quotes" scheme="https://najest.com/tags/mood-quotes/"/>
     
   </entry>
   
   <entry>
     <title>余生很短，别爱太满</title>
-    <link href="https://www.najest.com/mind-literature/dont-love-too-much.html"/>
-    <id>https://www.najest.com/mind-literature/dont-love-too-much.html</id>
+    <link href="https://najest.com/mind-literature/dont-love-too-much.html"/>
+    <id>https://najest.com/mind-literature/dont-love-too-much.html</id>
     <published>2022-04-22T06:31:38.000Z</published>
     <updated>2026-12-21T05:41:32.202Z</updated>
     
@@ -239,29 +239,29 @@
     
     
     
-    <category term="mind-literature" scheme="https://www.najest.com/categories/mind-literature/"/>
+    <category term="mind-literature" scheme="https://najest.com/categories/mind-literature/"/>
     
     
-    <category term="rest-of-life" scheme="https://www.najest.com/tags/rest-of-life/"/>
+    <category term="rest-of-life" scheme="https://najest.com/tags/rest-of-life/"/>
     
-    <category term="love-less" scheme="https://www.najest.com/tags/love-less/"/>
+    <category term="love-less" scheme="https://najest.com/tags/love-less/"/>
     
-    <category term="life-is-short" scheme="https://www.najest.com/tags/life-is-short/"/>
+    <category term="life-is-short" scheme="https://najest.com/tags/life-is-short/"/>
     
-    <category term="love" scheme="https://www.najest.com/tags/love/"/>
+    <category term="love" scheme="https://najest.com/tags/love/"/>
     
-    <category term="moderation" scheme="https://www.najest.com/tags/moderation/"/>
+    <category term="moderation" scheme="https://najest.com/tags/moderation/"/>
     
-    <category term="pain" scheme="https://www.najest.com/tags/pain/"/>
+    <category term="pain" scheme="https://najest.com/tags/pain/"/>
     
-    <category term="romance" scheme="https://www.najest.com/tags/romance/"/>
+    <category term="romance" scheme="https://najest.com/tags/romance/"/>
     
   </entry>
   
   <entry>
     <title>别扯了，这世界上根本没有稳定的工作</title>
-    <link href="https://www.najest.com/mind-literature/no-stable-job-exists.html"/>
-    <id>https://www.najest.com/mind-literature/no-stable-job-exists.html</id>
+    <link href="https://najest.com/mind-literature/no-stable-job-exists.html"/>
+    <id>https://najest.com/mind-literature/no-stable-job-exists.html</id>
     <published>2022-04-22T06:28:28.000Z</published>
     <updated>2026-12-21T05:41:32.199Z</updated>
     
@@ -276,17 +276,17 @@
     
     
     
-    <category term="gossip" scheme="https://www.najest.com/categories/gossip/"/>
+    <category term="gossip" scheme="https://najest.com/categories/gossip/"/>
     
-    <category term="mind-literature" scheme="https://www.najest.com/categories/mind-literature/"/>
+    <category term="mind-literature" scheme="https://najest.com/categories/mind-literature/"/>
     
     
   </entry>
   
   <entry>
     <title>回不去的从前，无法重来的一生</title>
-    <link href="https://www.najest.com/mind-literature/irretrievable-past.html"/>
-    <id>https://www.najest.com/mind-literature/irretrievable-past.html</id>
+    <link href="https://najest.com/mind-literature/irretrievable-past.html"/>
+    <id>https://najest.com/mind-literature/irretrievable-past.html</id>
     <published>2022-04-22T06:25:35.000Z</published>
     <updated>2026-12-21T05:41:32.196Z</updated>
     
@@ -302,23 +302,23 @@
     
     
     
-    <category term="mind-literature" scheme="https://www.najest.com/categories/mind-literature/"/>
+    <category term="mind-literature" scheme="https://najest.com/categories/mind-literature/"/>
     
     
-    <category term="absurd" scheme="https://www.najest.com/tags/absurd/"/>
+    <category term="absurd" scheme="https://najest.com/tags/absurd/"/>
     
-    <category term="start-over" scheme="https://www.najest.com/tags/start-over/"/>
+    <category term="start-over" scheme="https://najest.com/tags/start-over/"/>
     
-    <category term="memory" scheme="https://www.najest.com/tags/memory/"/>
+    <category term="memory" scheme="https://najest.com/tags/memory/"/>
     
-    <category term="youthful-arrogance" scheme="https://www.najest.com/tags/youthful-arrogance/"/>
+    <category term="youthful-arrogance" scheme="https://najest.com/tags/youthful-arrogance/"/>
     
   </entry>
   
   <entry>
     <title>多少人的累，因为这两个字</title>
-    <link href="https://www.najest.com/mind-literature/why-life-feels-tiring.html"/>
-    <id>https://www.najest.com/mind-literature/why-life-feels-tiring.html</id>
+    <link href="https://najest.com/mind-literature/why-life-feels-tiring.html"/>
+    <id>https://najest.com/mind-literature/why-life-feels-tiring.html</id>
     <published>2022-04-22T06:23:00.000Z</published>
     <updated>2026-12-21T05:41:32.193Z</updated>
     
@@ -334,27 +334,27 @@
     
     
     
-    <category term="mind-literature" scheme="https://www.najest.com/categories/mind-literature/"/>
+    <category term="mind-literature" scheme="https://najest.com/categories/mind-literature/"/>
     
     
-    <category term="indifferent" scheme="https://www.najest.com/tags/indifferent/"/>
+    <category term="indifferent" scheme="https://najest.com/tags/indifferent/"/>
     
-    <category term="caring" scheme="https://www.najest.com/tags/caring/"/>
+    <category term="caring" scheme="https://najest.com/tags/caring/"/>
     
-    <category term="careless" scheme="https://www.najest.com/tags/careless/"/>
+    <category term="careless" scheme="https://najest.com/tags/careless/"/>
     
-    <category term="mindful" scheme="https://www.najest.com/tags/mindful/"/>
+    <category term="mindful" scheme="https://najest.com/tags/mindful/"/>
     
-    <category term="reward" scheme="https://www.najest.com/tags/reward/"/>
+    <category term="reward" scheme="https://najest.com/tags/reward/"/>
     
-    <category term="environment" scheme="https://www.najest.com/tags/environment/"/>
+    <category term="environment" scheme="https://najest.com/tags/environment/"/>
     
   </entry>
   
   <entry>
     <title>功能丰富的免费Typecho主题Freewind自由之风</title>
-    <link href="https://www.najest.com/theme/typecho-theme-freewind.html"/>
-    <id>https://www.najest.com/theme/typecho-theme-freewind.html</id>
+    <link href="https://najest.com/theme/typecho-theme-freewind.html"/>
+    <id>https://najest.com/theme/typecho-theme-freewind.html</id>
     <published>2022-04-16T08:39:00.000Z</published>
     <updated>2026-12-21T05:41:32.189Z</updated>
     
@@ -368,19 +368,19 @@
     
     
     
-    <category term="sharing" scheme="https://www.najest.com/categories/sharing/"/>
+    <category term="sharing" scheme="https://najest.com/categories/sharing/"/>
     
-    <category term="theme" scheme="https://www.najest.com/categories/theme/"/>
+    <category term="theme" scheme="https://najest.com/categories/theme/"/>
     
     
-    <category term="typecho" scheme="https://www.najest.com/tags/typecho/"/>
+    <category term="typecho" scheme="https://najest.com/tags/typecho/"/>
     
   </entry>
   
   <entry>
     <title>路易吉</title>
-    <link href="https://www.najest.com/memories/luigi.html"/>
-    <id>https://www.najest.com/memories/luigi.html</id>
+    <link href="https://najest.com/memories/luigi.html"/>
+    <id>https://najest.com/memories/luigi.html</id>
     <published>2022-04-15T01:50:00.000Z</published>
     <updated>2026-12-21T05:41:32.186Z</updated>
     
@@ -395,15 +395,15 @@
     
     
     
-    <category term="memories" scheme="https://www.najest.com/categories/memories/"/>
+    <category term="memories" scheme="https://najest.com/categories/memories/"/>
     
     
   </entry>
   
   <entry>
     <title>WordPress统计今日当天发布文章数量</title>
-    <link href="https://www.najest.com/tech-tricks/wordpress-count-today-posts.html"/>
-    <id>https://www.najest.com/tech-tricks/wordpress-count-today-posts.html</id>
+    <link href="https://najest.com/tech-tricks/wordpress-count-today-posts.html"/>
+    <id>https://najest.com/tech-tricks/wordpress-count-today-posts.html</id>
     <published>2022-04-02T01:29:00.000Z</published>
     <updated>2026-12-21T05:41:32.183Z</updated>
     
@@ -418,15 +418,15 @@
     
     
     
-    <category term="tech-tricks" scheme="https://www.najest.com/categories/tech-tricks/"/>
+    <category term="tech-tricks" scheme="https://najest.com/categories/tech-tricks/"/>
     
     
   </entry>
   
   <entry>
     <title>wordpress单篇页面url链接添加.html后缀</title>
-    <link href="https://www.najest.com/tech-tricks/wordpress-page-url-html-suffix.html"/>
-    <id>https://www.najest.com/tech-tricks/wordpress-page-url-html-suffix.html</id>
+    <link href="https://najest.com/tech-tricks/wordpress-page-url-html-suffix.html"/>
+    <id>https://najest.com/tech-tricks/wordpress-page-url-html-suffix.html</id>
     <published>2022-04-02T01:24:00.000Z</published>
     <updated>2026-12-21T05:41:32.179Z</updated>
     
@@ -440,15 +440,15 @@
     
     
     
-    <category term="tech-tricks" scheme="https://www.najest.com/categories/tech-tricks/"/>
+    <category term="tech-tricks" scheme="https://najest.com/categories/tech-tricks/"/>
     
     
   </entry>
   
   <entry>
     <title>简短干净的小句子，适合做微信个性签名！</title>
-    <link href="https://www.najest.com/gossip/wechat-signature-quotes.html"/>
-    <id>https://www.najest.com/gossip/wechat-signature-quotes.html</id>
+    <link href="https://najest.com/gossip/wechat-signature-quotes.html"/>
+    <id>https://najest.com/gossip/wechat-signature-quotes.html</id>
     <published>2022-03-31T11:55:08.000Z</published>
     <updated>2026-12-21T05:41:32.175Z</updated>
     
@@ -462,19 +462,19 @@
     
     
     
-    <category term="gossip" scheme="https://www.najest.com/categories/gossip/"/>
+    <category term="gossip" scheme="https://najest.com/categories/gossip/"/>
     
     
-    <category term="signature" scheme="https://www.najest.com/tags/signature/"/>
+    <category term="signature" scheme="https://najest.com/tags/signature/"/>
     
-    <category term="short-and-clean" scheme="https://www.najest.com/tags/short-and-clean/"/>
+    <category term="short-and-clean" scheme="https://najest.com/tags/short-and-clean/"/>
     
   </entry>
   
   <entry>
     <title>WordPress恢复经典外观小工具插件classic-widgets</title>
-    <link href="https://www.najest.com/tech-tricks/wordpress-classic-widgets-plugin.html"/>
-    <id>https://www.najest.com/tech-tricks/wordpress-classic-widgets-plugin.html</id>
+    <link href="https://najest.com/tech-tricks/wordpress-classic-widgets-plugin.html"/>
+    <id>https://najest.com/tech-tricks/wordpress-classic-widgets-plugin.html</id>
     <published>2022-03-29T08:03:00.000Z</published>
     <updated>2026-12-21T05:41:32.171Z</updated>
     
@@ -488,19 +488,19 @@
     
     
     
-    <category term="tech-tricks" scheme="https://www.najest.com/categories/tech-tricks/"/>
+    <category term="tech-tricks" scheme="https://najest.com/categories/tech-tricks/"/>
     
     
-    <category term="wordpress" scheme="https://www.najest.com/tags/wordpress/"/>
+    <category term="wordpress" scheme="https://najest.com/tags/wordpress/"/>
     
-    <category term="block-editor" scheme="https://www.najest.com/tags/block-editor/"/>
+    <category term="block-editor" scheme="https://najest.com/tags/block-editor/"/>
     
   </entry>
   
   <entry>
     <title>免费精品wordpress博客资讯主题Blocksy</title>
-    <link href="https://www.najest.com/theme/wordpress-theme-blocksy.html"/>
-    <id>https://www.najest.com/theme/wordpress-theme-blocksy.html</id>
+    <link href="https://najest.com/theme/wordpress-theme-blocksy.html"/>
+    <id>https://najest.com/theme/wordpress-theme-blocksy.html</id>
     <published>2022-03-29T07:54:00.000Z</published>
     <updated>2026-12-21T05:41:32.168Z</updated>
     
@@ -514,21 +514,21 @@
     
     
     
-    <category term="sharing" scheme="https://www.najest.com/categories/sharing/"/>
+    <category term="sharing" scheme="https://najest.com/categories/sharing/"/>
     
-    <category term="theme" scheme="https://www.najest.com/categories/theme/"/>
+    <category term="theme" scheme="https://najest.com/categories/theme/"/>
     
     
-    <category term="wordpress" scheme="https://www.najest.com/tags/wordpress/"/>
+    <category term="wordpress" scheme="https://najest.com/tags/wordpress/"/>
     
-    <category term="gutenberg" scheme="https://www.najest.com/tags/gutenberg/"/>
+    <category term="gutenberg" scheme="https://najest.com/tags/gutenberg/"/>
     
   </entry>
   
   <entry>
     <title>免费wordpress外链图床网站模板主题media</title>
-    <link href="https://www.najest.com/theme/wordpress-theme-media.html"/>
-    <id>https://www.najest.com/theme/wordpress-theme-media.html</id>
+    <link href="https://najest.com/theme/wordpress-theme-media.html"/>
+    <id>https://najest.com/theme/wordpress-theme-media.html</id>
     <published>2022-03-29T07:52:15.000Z</published>
     <updated>2026-12-21T05:41:32.166Z</updated>
     
@@ -542,23 +542,23 @@
     
     
     
-    <category term="sharing" scheme="https://www.najest.com/categories/sharing/"/>
+    <category term="sharing" scheme="https://najest.com/categories/sharing/"/>
     
-    <category term="theme" scheme="https://www.najest.com/categories/theme/"/>
+    <category term="theme" scheme="https://najest.com/categories/theme/"/>
     
     
-    <category term="wordpress" scheme="https://www.najest.com/tags/wordpress/"/>
+    <category term="wordpress" scheme="https://najest.com/tags/wordpress/"/>
     
-    <category term="external-image-hosting" scheme="https://www.najest.com/tags/external-image-hosting/"/>
+    <category term="external-image-hosting" scheme="https://najest.com/tags/external-image-hosting/"/>
     
-    <category term="image-hosting-theme" scheme="https://www.najest.com/tags/image-hosting-theme/"/>
+    <category term="image-hosting-theme" scheme="https://najest.com/tags/image-hosting-theme/"/>
     
   </entry>
   
   <entry>
     <title>洁净简约的WordPress摄影作者博客主题Clearwork</title>
-    <link href="https://www.najest.com/theme/wordpress-theme-clearwork.html"/>
-    <id>https://www.najest.com/theme/wordpress-theme-clearwork.html</id>
+    <link href="https://najest.com/theme/wordpress-theme-clearwork.html"/>
+    <id>https://najest.com/theme/wordpress-theme-clearwork.html</id>
     <published>2022-03-29T07:46:00.000Z</published>
     <updated>2026-12-21T05:41:32.163Z</updated>
     
@@ -572,27 +572,27 @@
     
     
     
-    <category term="sharing" scheme="https://www.najest.com/categories/sharing/"/>
+    <category term="sharing" scheme="https://najest.com/categories/sharing/"/>
     
-    <category term="theme" scheme="https://www.najest.com/categories/theme/"/>
+    <category term="theme" scheme="https://najest.com/categories/theme/"/>
     
     
-    <category term="wordpress" scheme="https://www.najest.com/tags/wordpress/"/>
+    <category term="wordpress" scheme="https://najest.com/tags/wordpress/"/>
     
-    <category term="photography-blog" scheme="https://www.najest.com/tags/photography-blog/"/>
+    <category term="photography-blog" scheme="https://najest.com/tags/photography-blog/"/>
     
-    <category term="travel-blog" scheme="https://www.najest.com/tags/travel-blog/"/>
+    <category term="travel-blog" scheme="https://najest.com/tags/travel-blog/"/>
     
-    <category term="design-blog" scheme="https://www.najest.com/tags/design-blog/"/>
+    <category term="design-blog" scheme="https://najest.com/tags/design-blog/"/>
     
-    <category term="clearwork" scheme="https://www.najest.com/tags/clearwork/"/>
+    <category term="clearwork" scheme="https://najest.com/tags/clearwork/"/>
     
   </entry>
   
   <entry>
     <title>免费WordPress个人工作室网站主题Truenorth</title>
-    <link href="https://www.najest.com/theme/wordpress-theme-truenorth.html"/>
-    <id>https://www.najest.com/theme/wordpress-theme-truenorth.html</id>
+    <link href="https://najest.com/theme/wordpress-theme-truenorth.html"/>
+    <id>https://najest.com/theme/wordpress-theme-truenorth.html</id>
     <published>2022-03-29T07:36:00.000Z</published>
     <updated>2026-12-21T05:41:32.161Z</updated>
     
@@ -607,18 +607,18 @@
     
     
     
-    <category term="sharing" scheme="https://www.najest.com/categories/sharing/"/>
+    <category term="sharing" scheme="https://najest.com/categories/sharing/"/>
     
-    <category term="theme" scheme="https://www.najest.com/categories/theme/"/>
+    <category term="theme" scheme="https://najest.com/categories/theme/"/>
     
     
-    <category term="wordpress" scheme="https://www.najest.com/tags/wordpress/"/>
+    <category term="wordpress" scheme="https://najest.com/tags/wordpress/"/>
     
-    <category term="free-theme" scheme="https://www.najest.com/tags/free-theme/"/>
+    <category term="free-theme" scheme="https://najest.com/tags/free-theme/"/>
     
-    <category term="designer" scheme="https://www.najest.com/tags/designer/"/>
+    <category term="designer" scheme="https://najest.com/tags/designer/"/>
     
-    <category term="studio-website" scheme="https://www.najest.com/tags/studio-website/"/>
+    <category term="studio-website" scheme="https://najest.com/tags/studio-website/"/>
     
   </entry>
   
